@@ -6,7 +6,7 @@
 
 **Pengguna Utama:** Admin (hanya admin yang dapat mengelola) + Guest (view-only untuk melihat katalog)
 
-**Platform:** Web (Laravel 12 API + React Frontend + PostgreSQL + Docker)
+**Platform:** Web (Laravel 12 + Blade Template + MySQL + XAMPP)
 
 **Brand:** Suntoyo Indonesia
 
@@ -217,13 +217,13 @@ deleted_at (soft delete)
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| **Backend API** | Laravel | 12.0 |
-| **Frontend** | React + Vite | 18+ |
+| **Backend** | Laravel | 12.0 |
+| **Frontend** | Blade Template | Laravel Native |
 | **Styling** | Tailwind CSS | 3.x |
 | **UI Effects** | Glassmorphism + Tailwind | Custom |
-| **Database** | PostgreSQL | 15+ |
+| **Database** | MySQL | 8.0+ (via XAMPP) |
 | **Storage** | Local filesystem | /storage/app/public/ |
-| **Containerization** | Docker | Latest |
+| **Containerization** | None | XAMPP |
 | **Branding** | Suntoyo Indonesia | Red (#E30613) & White |
 
 ---
@@ -263,7 +263,7 @@ GET    /catalog                   → CatalogController@index (guest view, activ
 GET    /catalog/{id}              → CatalogController@show (detail)
 ```
 
-### Frontend Routes (React)
+### Frontend Routes (Blade)
 ```
 /login                            → Login Page (email & password)
 /admin/dashboard                  → Admin Dashboard (Items List) - Protected
@@ -282,94 +282,36 @@ GET    /catalog/{id}              → CatalogController@show (detail)
 ### Laravel App Files
 - `app/Models/Category.php`
 - `app/Models/Item.php`
-- `app/Http/Controllers/Api/ItemController.php`
-- `app/Http/Controllers/Api/CategoryController.php`
-- `app/Http/Controllers/Api/CatalogController.php`
+- `app/Http/Controllers/Admin/ItemController.php`
+- `app/Http/Controllers/Admin/CategoryController.php`
+- `app/Http/Controllers/CatalogController.php`
 - `app/Http/Requests/StoreItemRequest.php`
 - `app/Http/Requests/UpdateItemRequest.php`
 
-### React Frontend Files - Detailed Component Breakdown
+### Blade Views Files
 
-#### Project Structure
-```
-frontend/
-├── src/
-│   ├── pages/
-│   │   ├── admin/
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── ItemForm.jsx
-│   │   │   └── Categories.jsx
-│   │   ├── catalog/
-│   │   │   ├── Index.jsx
-│   │   │   └── Detail.jsx
-│   │   └── Layout.jsx (main layout wrapper)
-│   ├── components/
-│   │   ├── common/
-│   │   │   ├── Header.jsx (navbar dengan logo Suntoyo)
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Sidebar.jsx (admin navigation)
-│   │   │   └── LoadingSpinner.jsx
-│   │   ├── admin/
-│   │   │   ├── ItemTable.jsx (tabel items dengan pagination)
-│   │   │   ├── ItemTableRow.jsx (single row dengan toggle status)
-│   │   │   ├── SearchBar.jsx (search & filter admin)
-│   │   │   ├── CategorySelect.jsx (dropdown kategori)
-│   │   │   ├── ItemFormModal.jsx (create/edit form dalam modal)
-│   │   │   ├── DeleteConfirmation.jsx (konfirmasi hapus dialog)
-│   │   │   ├── StatusToggleButton.jsx (tombol active/inactive)
-│   │   │   └── PaginationControl.jsx (pagination controls)
-│   │   ├── catalog/
-│   │   │   ├── CatalogGrid.jsx (grid layout glassmorphism cards)
-│   │   │   ├── GlassCard.jsx (single product card dengan glassmorphism)
-│   │   │   ├── CatalogSearchFilter.jsx (search & filter untuk guest)
-│   │   │   ├── ItemDetailModal.jsx (detail view dalam modal)
-│   │   │   └── CatalogPagination.jsx (pagination untuk catalog)
-│   │   ├── form/
-│   │   │   ├── TextInput.jsx (reusable text input)
-│   │   │   ├── TextArea.jsx (reusable textarea)
-│   │   │   ├── ImageUpload.jsx (image upload dengan preview)
-│   │   │   ├── Select.jsx (reusable select dropdown)
-│   │   │   ├── FormError.jsx (error message display)
-│   │   │   └── FormSubmit.jsx (reusable submit button)
-│   │   ├── ui/
-│   │   │   ├── Button.jsx (reusable button dengan variants)
-│   │   │   ├── Badge.jsx (status badge - active/inactive)
-│   │   │   ├── Toast.jsx (notification toast)
-│   │   │   ├── Modal.jsx (reusable modal container)
-│   │   │   └── Tooltip.jsx (hover tooltip)
-│   ├── hooks/
-│   │   ├── useItems.js (fetch, create, update, delete items)
-│   │   ├── useCategories.js (fetch categories)
-│   │   ├── useSearch.js (search & filter logic)
-│   │   ├── usePagination.js (pagination state)
-│   │   ├── useToast.js (toast notification state)
-│   │   └── useImageUpload.js (image upload logic)
-│   ├── services/
-│   │   ├── api.js (axios instance dengan base URL)
-│   │   ├── itemService.js (item API calls)
-│   │   ├── categoryService.js (category API calls)
-│   │   └── imageService.js (image upload & storage)
-│   ├── styles/
-│   │   ├── globals.css (global styles & glassmorphism classes)
-│   │   ├── variables.css (CSS variables untuk tema merah & putih)
-│   │   └── tailwind.config.js (Tailwind customization)
-│   ├── utils/
-│   │   ├── constants.js (API endpoints, pagination sizes)
-│   │   ├── validators.js (form validation rules)
-│   │   ├── formatters.js (date, file size formatters)
-│   │   └── helpers.js (utility functions)
-│   ├── context/
-│   │   ├── AuthContext.jsx (admin auth state - future)
-│   │   └── ThemeContext.jsx (theme state untuk Suntoyo branding)
-│   ├── App.jsx (main app component with routing)
-│   └── main.jsx (entry point)
-├── public/
-│   ├── images/
-│   │   └── logo-suntoyo.png
-│   └── favicon.ico
-├── package.json
-├── vite.config.js
-└── .env.example
+resources/views/
+├── layouts/
+│   ├── app.blade.php (main layout wrapper)
+│   ├── guest.blade.php (guest layout)
+│   └── navigation.blade.php (navbar)
+├── auth/
+│   ├── login.blade.php
+│   ├── register.blade.php (future)
+│   └── passwords/ (future)
+├── admin/
+│   ├── dashboard.blade.php (items list)
+│   ├── items/
+│   │   ├── create.blade.php
+│   │   ├── edit.blade.php
+│   │   └── index.blade.php
+│   └── categories/
+│       ├── index.blade.php
+│       ├── create.blade.php
+│       └── edit.blade.php
+└── catalog/
+    ├── index.blade.php
+    └── show.blade.php
 ```
 
 ---
@@ -419,14 +361,12 @@ frontend/
 - [ ] Clear navigation
 - [ ] Success/error notifications
 
-**Docker & Deployment**
-- [ ] docker-compose.yml setup
-- [ ] Laravel API container (port 8010)
-- [ ] React frontend container (port 3000)
-- [ ] PostgreSQL container (port 5434)
-- [ ] All containers communicate via Docker network
-- [ ] Persistent volumes untuk database
-- [ ] Environment file setup
+**Setup & Konfigurasi**
+- [ ] Install XAMPP (Apache + MySQL + PHP)
+- [ ] Konfigurasi database MySQL di XAMPP
+- [ ] Setup .env dengan kredensial database lokal
+- [ ] Run migration dan seeder
+- [ ] Jalankan server dengan `php artisan serve`
 
 **Testing**
 - [ ] Unit tests untuk model
@@ -467,13 +407,13 @@ Semua future enhancements akan dipertimbangkan di phase berikutnya berdasarkan f
 ## 11. Timeline & Phases
 
 ### Phase 1: MVP (Target: 2-3 minggu)
-- Database setup
+- Database setup (MySQL via XAMPP)
 - Item CRUD (admin) dengan brand, type, is_active fields
 - Category management
 - Basic search & filter
 - Guest catalog view (active items only)
 - Status toggle button (active/inactive)
-- Docker setup & deployment
+- Setup XAMPP dan konfigurasi lokal
 
 ---
 
@@ -486,104 +426,54 @@ Semua future enhancements akan dipertimbangkan di phase berikutnya berdasarkan f
 - Image quality standard (tidak perlu image optimization)
 
 **Constraints:**
-- PostgreSQL harus tersedia (port 5434 di Docker)
+- MySQL harus tersedia (via XAMPP)
 - Laravel 12 framework fix
-- React 18+ untuk frontend
+- Blade Template untuk frontend
 - Tailwind CSS untuk styling
 - Image storage harus local (tidak cloud storage seperti S3)
 - No third-party payment integration required
-- Docker deployment mandatory
-- API Admin port: 8010
-- PostgreSQL port: 5434
+- XAMPP untuk development lokal
 
 ---
 
-## 13. Docker & Infrastructure Planning
+## 13. Local Development Setup (XAMPP)
 
-### Container Architecture
+### Requirements
+| Component | Version | Purpose |
+|-----------|---------|---------|
+| **XAMPP** | 8.2+ | Apache + MySQL + PHP bundle |
+| **PHP** | 8.2+ | Laravel backend runtime |
+| **MySQL** | 8.0+ | Database server |
+| **Apache** | 2.4+ | Web server |
+| **Composer** | 2.x | PHP dependency manager |
+| **Node.js** | 18+ | Frontend asset compilation (optional) |
+
+### Installation Steps
+1. Download dan install XAMPP dari https://www.apachefriends.org/
+2. Start Apache dan MySQL via XAMPP Control Panel
+3. Buat database `suntoyo_pos` via phpMyAdmin
+4. Clone repository dan jalankan `composer install`
+5. Copy `.env.example` ke `.env` dan konfigurasikan database
+6. Jalankan `php artisan key:generate`
+7. Jalankan `php artisan migrate --seed`
+8. Jalankan `php artisan serve` untuk development server
+
+### Database Configuration (.env)
 ```
-suntoyo-pos-system/
-├── docker-compose.yml
-├── services/
-│   ├── api/
-│   │   └── Dockerfile (Laravel API)
-│   ├── frontend/
-│   │   └── Dockerfile (React + Vite)
-│   ├── postgres/
-│   │   └── init.sql
-│   └── nginx/
-│       └── nginx.conf
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=suntoyo_pos
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
 ### Port Configuration
-| Service | Container Port | Host Port | Purpose |
-|---------|----------------|-----------|---------|
-| **Laravel API** | 8000 | 8010 | Admin API & Backend |
-| **React Frontend** | 3000 | 3000 | Development Frontend |
-| **PostgreSQL** | 5432 | 5434 | Database |
-| **Nginx** | 80 | 80 | Production Reverse Proxy (optional) |
-
-### Docker Compose Services
-1. **api** (Laravel 12)
-   - Image: `php:8.2-fpm`
-   - Port: 8010 (exposed)
-   - Volumes: `/app` mounted
-   - Env: DB_HOST=postgres, DB_PORT=5432
-
-2. **frontend** (React + Vite)
-   - Image: `node:18-alpine`
-   - Port: 3000 (exposed)
-   - Build via Vite dev server
-   - Volumes: `/app/src` mounted for hot reload
-
-3. **postgres** (PostgreSQL 15)
-   - Image: `postgres:15-alpine`
-   - Port: 5434 (exposed)
-   - Volume: `postgres_data` persistent volume
-   - Env: POSTGRES_DB=suntoyo_pos, POSTGRES_PASSWORD=secret
-
-4. **redis** (Optional, untuk caching)
-   - Image: `redis:7-alpine`
-   - Port: 6379 (internal only)
-
-### Environment Files
-- `.env.docker` - Docker-specific configuration
-  ```
-  APP_ENV=docker
-  DB_HOST=postgres
-  DB_PORT=5432
-  DB_DATABASE=suntoyo_pos
-  DB_USERNAME=postgres
-  DB_PASSWORD=secret
-  REDIS_HOST=redis
-  API_URL=http://api:8000
-  ```
-
-### Volumes
-- `postgres_data` - PostgreSQL data persistence
-- `./app` - Laravel application (bind mount)
-- `./frontend` - React application (bind mount)
-
-### Network
-- Single Docker network `suntoyo-network` untuk inter-container communication
-
-### Startup Commands
-```bash
-# Development
-docker-compose up -d
-
-# Production build
-docker-compose -f docker-compose.prod.yml up -d
-
-# View logs
-docker-compose logs -f api
-
-# Run migrations
-docker-compose exec api php artisan migrate
-docker-compose exec api php artisan seed
-```
-
----
+| Service | Port | Purpose |
+|---------|------|---------|
+| **Apache** | 80 | Web server (default XAMPP) |
+| **MySQL** | 3306 | Database (default XAMPP) |
+| **Laravel** | 8000 | `php artisan serve` (optional) |
 
 ## 14. Glossary
 
@@ -598,7 +488,7 @@ docker-compose exec api php artisan seed
 | **Catalog** | Daftar lengkap semua item POS (guest view) |
 | **Admin** | Pengguna yang dapat manage katalog |
 | **Guest** | Pengguna yang hanya bisa view katalog aktif |
-| **Docker** | Container platform untuk deployment isolated |
+| **XAMPP** | Apache + MySQL + PHP bundle untuk development lokal |
 
 ---
 
@@ -661,54 +551,48 @@ docker-compose exec api php artisan seed
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                        CLIENT BROWSER                        │
-│                     (React + Tailwind CSS)                   │
-│                   Port: 3000 (Development)                   │
+│                    (Blade + Tailwind CSS)                     │
 └──────────────────────┬──────────────────────────────────────┘
-                       │ HTTP/REST API
+                       │ HTTP Request (Server-Side Rendered)
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                     LARAVEL API BACKEND                      │
-│                     (Laravel 12 + PHP 8.2)                   │
-│                        Port: 8010                            │
+│                     LARAVEL APP (Blade)                      │
+│                    (Laravel 12 + PHP 8.2)                    │
+│                     Port: 8000 (dev)                         │
 │  ┌────────────┬──────────────┬──────────────────────────┐   │
-│  │   Routes   │ Controllers  │  Middleware (CORS, etc)  │   │
+│  │   Routes   │ Controllers  │  Middleware (Auth, etc)  │   │
 │  └────────────┴──────────────┴──────────────────────────┘   │
 │  ┌────────────┬──────────────┬──────────────────────────┐   │
 │  │   Models   │  Validation  │  File Storage Handler    │   │
 │  └────────────┴──────────────┴──────────────────────────┘   │
 └──────────────────────┬──────────────────────────────────────┘
-                       │ Database Connection
+                       │ Database Connection (MySQL)
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                      POSTGRESQL DATABASE                     │
-│                     (PostgreSQL 15-alpine)                   │
-│                        Port: 5434                            │
+│                      MYSQL DATABASE                          │
+│                    (via XAMPP - Port 3306)                   │
 │  ┌────────────────────────────────────────────────────────┐ │
-│  │  Tables: categories, items                             │ │
-│  │  Data persistence via Docker volume                    │ │
+│  │  Tables: users, categories, items                      │ │
+│  │  Data persistence via MySQL data directory             │ │
 │  └────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────┐
 │                      FILE STORAGE                            │
 │            storage/app/public/items/ (Laravel)               │
-│            Mounted as Docker volume                          │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ### Data Flow: Create Item
 ```
-1. User fills form in React → 2. POST /api/items with FormData
+1. User fills form in Blade view → 2. POST /admin/items
    ↓
 3. Laravel validates (StoreItemRequest) → 4. Store image to storage/
    ↓
-5. Save to PostgreSQL (items table) → 6. Return JSON response
+5. Save to MySQL (items table) → 6. Return Blade view (redirect)
    ↓
-7. React updates UI with new item
+7. Browser renders updated page
 ```
-
----
-
 ## 17. Approval & Sign-Off
 
 | Role | Name | Date | Approval |
@@ -726,4 +610,4 @@ docker-compose exec api php artisan seed
 - **Last Updated:** 2026-12-20
 - **Owner:** Development Team
 - **Brand:** Suntoyo Indonesia
-- **Tech Stack:** Laravel 12 API + React + Tailwind + Docker + PostgreSQL
+- **Tech Stack:** Laravel 12 + Blade + Tailwind + MySQL + XAMPP
