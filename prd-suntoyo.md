@@ -28,9 +28,48 @@ Menyediakan platform manajemen katalog produk POS yang intuitif, efisien, dan sc
 
 ---
 
-## 2. User Stories & Requirement
+## 2. Authentication & Authorization
+
+### Authentication Requirements
+- **Login System:** Admin harus login dengan email & password sebelum akses dashboard
+  - AC-AUTH-001: Login page dengan email dan password input
+  - AC-AUTH-002: Remember me checkbox (optional, untuk 30 hari)
+  - AC-AUTH-003: Validasi email format dan password minimal 8 karakter
+  - AC-AUTH-004: Error message jika email/password salah
+  - AC-AUTH-005: Redirect ke login jika session expired
+
+- **User Management:** Admin user creation & verification
+  - AC-AUTH-006: Seed database dengan 1 default admin (email: admin@suntoyo.com, password: admin123)
+  - AC-AUTH-007: Admin dapat register user baru (future phase)
+  - AC-AUTH-008: Password hashing dengan bcrypt
+
+### Authorization Requirements
+- **Role-Based Access Control:** Admin vs Guest
+  - AC-AUTH-009: Admin dengan is_admin=true dapat akses /admin/* routes
+  - AC-AUTH-010: Non-admin/guest tidak bisa akses admin dashboard
+  - AC-AUTH-011: Redirect ke login jika akses /admin tanpa authenticated
+  - AC-AUTH-012: Redirect ke home jika authenticated user try akses admin tapi bukan admin
+  - AC-AUTH-013: Guest dapat akses /catalog routes (public)
+  - AC-AUTH-014: Logout functionality (destroy session)
+
+### Session Management
+- AC-AUTH-015: Session timeout 120 menit (default Laravel)
+- AC-AUTH-016: CSRF protection di semua form submissions
+- AC-AUTH-017: Password hashing: bcrypt dengan rounds 12
+
+---
+
+## 3. User Stories & Requirement
 
 ### Admin
+- **US-000:** Sebagai admin, saya ingin login dengan credentials saya, sehingga hanya admin terauthorisasi yang dapat mengakses dashboard.
+  - AC-AUTH-LOGIN-001: Login form dengan email & password
+  - AC-AUTH-LOGIN-002: Remember me checkbox
+  - AC-AUTH-LOGIN-003: Validasi email format dan password
+  - AC-AUTH-LOGIN-004: Error message untuk invalid credentials
+  - AC-AUTH-LOGIN-005: Redirect ke dashboard setelah successful login
+  - AC-AUTH-LOGIN-006: Logout button di navbar
+
 - **US-001:** Sebagai admin, saya ingin membuat item baru dengan nama, merek, tipe, deskripsi, spesifikasi, kategori, dan gambar, sehingga katalog produk terisi lengkap.
   - AC-001: Dapat input nama (required, max 100 char)
   - AC-002: Dapat input merek/brand (required, max 50 char)
@@ -81,6 +120,19 @@ Menyediakan platform manajemen katalog produk POS yang intuitif, efisien, dan sc
 ---
 
 ## 3. Data Model
+
+### Entity: User
+```
+id (UUID/auto-increment)
+name (string, required)
+email (string, unique, required)
+password (string, hashed with bcrypt)
+is_admin (boolean, default: false)
+email_verified_at (timestamp, nullable)
+remember_token (string, nullable)
+created_at
+updated_at
+```
 
 ### Entity: Category
 ```
@@ -178,32 +230,48 @@ deleted_at (soft delete)
 
 ## 6. File Structure & Routes
 
-### Backend API Routes (Laravel)
+### Authentication Routes (Laravel Web)
 ```
-GET    /api/items                 → ItemController@index (list + search/filter)
-POST   /api/items                 → ItemController@store (create)
-GET    /api/items/{id}            → ItemController@show (detail)
-PUT    /api/items/{id}            → ItemController@update (update)
-DELETE /api/items/{id}            → ItemController@destroy (soft delete)
-PATCH  /api/items/{id}/toggle     → ItemController@toggleStatus (activate/deactivate)
+GET    /login                     → AuthController@login (login form)
+POST   /login                     → AuthController@authenticate (handle login)
+POST   /logout                    → AuthController@logout (logout)
+GET    /register                  → AuthController@register (register form - future)
+POST   /register                  → AuthController@store (handle register - future)
+```
 
-GET    /api/categories            → CategoryController@index
-POST   /api/categories            → CategoryController@store
-PUT    /api/categories/{id}       → CategoryController@update
-DELETE /api/categories/{id}       → CategoryController@destroy
+### Admin Routes (Protected with auth + is_admin middleware)
+```
+GET    /admin/dashboard           → ItemController@index (list + search/filter)
+POST   /admin/items               → ItemController@store (create)
+GET    /admin/items/create        → ItemController@create (create form)
+GET    /admin/items/{id}/edit     → ItemController@edit (edit form)
+PUT    /admin/items/{id}          → ItemController@update (update)
+DELETE /admin/items/{id}          → ItemController@destroy (soft delete)
+PATCH  /admin/items/{id}/toggle   → ItemController@toggleStatus (activate/deactivate)
 
-GET    /api/catalog               → CatalogController@index (guest view, active only)
-GET    /api/catalog/{id}          → CatalogController@show (detail)
+GET    /admin/categories          → CategoryController@index
+POST   /admin/categories          → CategoryController@store
+GET    /admin/categories/create   → CategoryController@create (create form)
+GET    /admin/categories/{id}/edit → CategoryController@edit (edit form)
+PUT    /admin/categories/{id}     → CategoryController@update (update)
+DELETE /admin/categories/{id}     → CategoryController@destroy
+```
+
+### Public Catalog Routes (No auth required)
+```
+GET    /catalog                   → CatalogController@index (guest view, active only)
+GET    /catalog/{id}              → CatalogController@show (detail)
 ```
 
 ### Frontend Routes (React)
 ```
-/admin/dashboard                   → Admin Dashboard (Items List)
-/admin/items/create               → Create Item Form
-/admin/items/{id}/edit            → Edit Item Form
-/admin/categories                 → Category Management
-/catalog                          → Guest Catalog View
-/catalog/{id}                     → Item Detail
+/login                            → Login Page (email & password)
+/admin/dashboard                  → Admin Dashboard (Items List) - Protected
+/admin/items/create               → Create Item Form - Protected
+/admin/items/{id}/edit            → Edit Item Form - Protected
+/admin/categories                 → Category Management - Protected
+/catalog                          → Guest Catalog View (Public)
+/catalog/{id}                     → Item Detail (Public)
 ```
 
 ### Database Files
@@ -307,6 +375,17 @@ frontend/
 ---
 
 ## 7. Phase 1: MVP
+
+**Authentication & Authorization**
+- [ ] Add `is_admin` field to users table migration
+- [ ] Add `is_admin` to User model fillable
+- [ ] Create AdminMiddleware for route protection
+- [ ] Seed database with 1 default admin (admin@suntoyo.com / admin123)
+- [ ] Setup auth routes (login, logout, register form)
+- [ ] Login form with email & password validation
+- [ ] Remember me checkbox (30 days)
+- [ ] Session management & CSRF protection
+- [ ] Redirect logic (login → dashboard, logout → home)
 
 **Database & Model**
 - [ ] Migration untuk Category dan Item table (dengan brand, type, is_active)
