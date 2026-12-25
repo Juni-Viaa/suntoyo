@@ -4,20 +4,26 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Item;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
+        ]);
+
         $query = Item::with('category')->where('is_active', true)->latest();
 
-        if (request()->filled('search')) {
-            $query->where('name', 'like', '%'.request('search').'%');
+        if (isset($validated['search'])) {
+            $query->where('name', 'like', '%'.$validated['search'].'%');
         }
 
-        if (request()->filled('category')) {
-            $query->where('category_id', request('category'));
+        if (isset($validated['category'])) {
+            $query->where('category_id', $validated['category']);
         }
 
         $items = $query->paginate(12)->withQueryString();

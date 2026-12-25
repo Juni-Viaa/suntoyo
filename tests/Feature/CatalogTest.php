@@ -80,4 +80,9 @@ class CatalogTest extends TestCase
         $this->get('/catalog/'.$active->id)->assertOk()->assertSee('16GB');
         $this->get('/catalog/'.$inactive->id)->assertNotFound();
     }
+
+    public function test_guest_catalog_rejects_invalid_category_filter(): void
+    {
+        $this->get('/catalog?category=invalid')->assertRedirect();
+    }
 }
