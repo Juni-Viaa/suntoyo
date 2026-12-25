@@ -542,7 +542,7 @@ DB_PASSWORD=
   - Favicon
 - Format: PNG dengan transparent background
 - Size: 200x80px untuk header
-- Location: `public/images/logo-suntoyo.png` (will be placed after upload)
+- Location: `public/images/logo.png` (will be placed after upload)
 
 ---
 

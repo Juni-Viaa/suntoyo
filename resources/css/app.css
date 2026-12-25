@@ -1,11 +1,33 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@layer components {
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+    }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(227, 6, 19, 0.12);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+        border-radius: 12px;
+    }
+
+    .btn-suntoyo {
+        background: #E30613;
+        color: #FFFFFF;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.15s ease;
+    }
+
+    .btn-suntoyo:hover {
+        background: #C10811;
+    }
 }
