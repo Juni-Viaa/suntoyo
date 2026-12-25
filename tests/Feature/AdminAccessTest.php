@@ -45,6 +45,14 @@ class AdminAccessTest extends TestCase
         $this->assertTrue(User::where('email', 'admin@suntoyo.com')->first()->is_admin);
     }
 
+    public function test_login_validates_email_format_and_minimum_password_length(): void
+    {
+        $this->post('/login', [
+            'email' => 'not-an-email',
+            'password' => 'short',
+        ])->assertSessionHasErrors(['email', 'password']);
+    }
+
     public function test_root_redirects_to_catalog(): void
     {
         $this->get('/')->assertRedirect('/catalog');
