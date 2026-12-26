@@ -32,7 +32,7 @@
 .item-field{display:grid;gap:7px;margin-bottom:12px}
 .item-field>label:first-child{font-size:11px;font-weight:750;color:#34343d}
 .req{color:var(--red)}
-.item-field input[type="text"],
+.item-field input[type="text"]{width:33.333%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:var(--ink);outline:0;transition:.2s}
 .item-field textarea{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:var(--ink);outline:0;transition:.2s}
 .item-field input::placeholder,
 .item-field textarea::placeholder{color:#9a9ba6}
