@@ -20,7 +20,7 @@
         .sidebar{position:sticky;top:14px;height:calc(100vh - 28px);min-height:620px;padding:21px 13px 16px;border:1px solid var(--line);border-radius:27px;background:rgba(255,255,255,.47);box-shadow:0 18px 48px rgba(122,46,73,.10),inset 0 1px 0 #fff;backdrop-filter:blur(22px);display:flex;flex-direction:column}
         .brand{display:flex;align-items:center;justify-content:center;padding:0 10px 34px}
         .brand img{display:block;height:40px;width:auto;object-fit:contain}
-        .menu-label{font-size:11px;font-weight:750;color:#555761;padding:0 11px 14px}
+        .menu-label{font-size:11px;font-weight:750;color:#555761;padding:11px 14px;background:rgba(255,255,255,.47);border:1px solid rgba(255,255,255,.88);border-radius:16px;box-shadow:0 8px 20px rgba(122,46,73,.08);backdrop-filter:blur(18px)}
         .nav{display:grid;gap:6px}
         .nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;text-decoration:none;color:#17171d;border-radius:13px;font-size:14px;font-weight:550;transition:.2s}
         .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
