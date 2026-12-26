@@ -31,7 +31,7 @@
         .logout:hover{background:#fff;transform:translateY(-2px)}
         .logout svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
         main{min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;width:100%}.main-wrapper{width:100%;max-width:1200px;padding:0 20px}
-        .page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:40px}
+        .page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px}
         .page-heading h1{font-size:22px;line-height:1.1;letter-spacing:-1.2px;margin:0 0 5px;font-weight:850}
         .page-heading p{margin:0;color:#34343d;font-size:11px}
         .primary{border:0;border-radius:14px;padding:10px 18px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:white;font-size:12px;font-weight:750;box-shadow:0 10px 20px rgba(210,17,43,.16);cursor:pointer;white-space:nowrap;display:inline-block;text-decoration:none}
