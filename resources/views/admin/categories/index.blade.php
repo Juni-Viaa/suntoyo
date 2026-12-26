@@ -24,7 +24,6 @@
             <thead>
                 <tr>
                     <th>Nama</th>
-                    <th>Deskripsi</th>
                     <th>Jumlah Item</th>
                     <th class="actions-header">Aksi</th>
                 </tr>
@@ -33,7 +32,6 @@
                 @forelse ($categories as $category)
                     <tr>
                         <td class="category-name">{{ $category->name }}</td>
-                        <td class="category-description">{{ $category->description ?? '-' }}</td>
                         <td class="category-count">{{ $category->items_count }}</td>
                         <td class="category-actions">
                             <a href="{{ route('admin.categories.edit', $category) }}" class="action-btn edit-btn" aria-label="Edit kategori">
@@ -50,7 +48,7 @@
                     </tr>
                 @empty
                     <tr class="empty-row">
-                        <td colspan="4">
+                        <td colspan="3">
                             <div class="empty">
                                 <div class="empty-icon">📁</div>
                                 <div class="empty-text">Belum ada kategori</div>
