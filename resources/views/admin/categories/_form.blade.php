@@ -39,10 +39,10 @@
 .item-field input:focus,
 .item-field textarea:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
 .item-field textarea{height:auto;padding:11px 14px;resize:vertical;line-height:1.5}
-.item-form-actions{display:flex;align-items:center;gap:12px;padding-top:4px}
+.item-form-actions{display:flex;align-items:center;gap:12px;padding-top:4px;justify-content:flex-start}
 .item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
 .item-cancel:hover{color:var(--red)}
-.primary{height:38px;width:100%;border:0;border-radius:13px;padding:0 16px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:#fff;font-size:11px;font-weight:750;box-shadow:0 8px 16px rgba(210,17,43,.14);cursor:pointer;transition:.2s}
+.primary{height:38px;border:0;border-radius:13px;padding:0 16px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:#fff;font-size:11px;font-weight:750;box-shadow:0 8px 16px rgba(210,17,43,.14);cursor:pointer;display:inline-block;transition:.2s}
 .primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
 .item-cancel:hover{color:var(--red)}
