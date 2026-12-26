@@ -23,6 +23,7 @@
         <div class="item-field">
             <label for="category_id">Kategori <span class="req">*</span></label>
             <div class="item-select">
+                <div class="select-spinner"></div>
                 <select id="category_id" name="category_id" required>
                     <option value="">-- Pilih Kategori --</option>
                     @foreach ($categories as $category)
@@ -51,8 +52,7 @@
 
     <div class="item-field">
         <label for="specification">Spesifikasi</label>
-        <input type="hidden" name="specification" id="specification-value">
-        <div class="trix-content" id="specification-editor" style="min-height:100px;border:1px solid rgba(255,255,255,.92);border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);font-size:13px;color:#17171d;padding:12px"></div>
+        <textarea id="specification" name="specification" rows="3" placeholder="Ketik spesifikasi produk...">{{ old('specification', isset($item) && $item->specification ? $item->specification : '') }}</textarea>
     </div>
 
     <div class="item-form-bottom">
@@ -103,18 +103,9 @@
 .item-select{position:relative;width:100%}
 .item-select select{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:#17171d;outline:0;cursor:pointer}
 .item-select:after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
-.trix-content{min-height:100px;border:1px solid rgba(255,255,255,.92);border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);font-size:13px;color:#17171d;padding:12px;outline:0;transition:.2s}
-.trix-content:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
-.trix-content:empty:before{content:"Ketik spesifikasi produk...";color:#9a9ba6;opacity:.6;pointer-events:none;display:block}
-.trix-editor{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;color:#17171d;min-height:auto}
-.trix-bubble button{border-radius:8px;font-size:13px}
-.trix-toolbar{border-radius:14px 14px 0 0;border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.85);padding:8px 10px;margin:-1px -1px 0 -1px}
-.trix-toolbar .trix-button-group{gap:4px}
-.trix-toolbar .trix-button{border:0;padding:6px 10px;font-size:11px;color:#34343d;background:rgba(225,225,230,.7);border-radius:8px;cursor:pointer;font-weight:500}
-.trix-toolbar .trix-button:not(.trix-button--active):hover{background:rgba(225,225,230,.9)}
-.trix-toolbar .trix-button--active{background:#E30613;color:#fff;box-shadow:0 2px 6px rgba(227,6,19,.2)}
-.trix-content{border-radius:14px;margin-top:0}
-.trix-section{color:#555762}
+.item-field textarea{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:11px 14px;height:auto;resize:vertical;line-height:1.5;font-size:13px;color:#17171d;outline:0;transition:.2s}
+.item-field textarea::placeholder{color:#9a9ba6}
+.item-field textarea:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
 .item-form-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .item-form-actions{display:flex;align-items:center;gap:16px;padding-top:6px}
 .item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
@@ -131,37 +122,23 @@
 .item-active span{display:flex;flex-direction:column;line-height:1.25}
 .item-active strong{font-size:12px;font-weight:750;color:#17171d}
 .item-active small{font-size:10px;color:var(--muted)}
+.tinymce-container{min-height:150px}
+.tinymce-embedded{min-height:150px;box-sizing:border-box;outline:0;font-size:13px;color:#17171d;line-height:1.6}
+#specification{display:none}
 @media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
 </style>
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const editor = new Trix.Editor({
-        textArea: document.getElementById('specification-editor')
-    });
-    editor.loadFromJSON({
-        body: new Trix.MarkupContriver().contrive({ html: {{ old('specification', isset($item) && $item->specification ? json_encode($item->specification, ENT_QUOTES|ENT_HTML45) : '') }} })
-    });
-    document.getElementById('specification-value').value = JSON.stringify(editor.getDocument().getJSON(), null, 2);
-    editor.addEventListener('trix-change', function() {
-        document.getElementById('specification-value').value = JSON.stringify(editor.getDocument().getJSON(), null, 2);
-    });
-    document.getElementById('specification-editor').addEventListener('trix-attachment-add', function(event) {
-        if (event.attachment.file) {
-            const formData = new FormData();
-            formData.append('image', event.attachment.file);
-            fetch('/upload-specification-image', {
-                method: 'POST',
-                body: formData,
-                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
-            })
-            .then(response => response.json())
-            .then(data => {
-                event.attachment.setAttributes({ url: data.url });
-            });
-        }
-    });
+tinymce.init({
+    selector: '#specification',
+    menubar: false,
+    plugins: 'lists link image table code help wordcount',
+    toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat',
+    content_style: 'body { font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:#17171d; font-size:13px; line-height:1.6; }',
+    content_class: 'tinymce-embedded',
+    placeholder: 'Ketik spesifikasi produk...',
+    min_height: 150
 });
 document.getElementById('image').addEventListener('change', function (e) {
     const preview = document.getElementById('image-preview');
