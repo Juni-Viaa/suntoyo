@@ -30,7 +30,7 @@
         .logout{width:100%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.58);color:var(--red);border-radius:15px;padding:13px 21px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 8px 22px rgba(160,63,92,.09);transition:.2s}
         .logout:hover{background:#fff;transform:translateY(-2px)}
         .logout svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-        main{min-width:0;padding:54px 4px 28px 0}
+        main{min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;width:100%}.main-wrapper{width:100%;max-width:1200px;padding:0 20px}
         .page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:40px}
         .page-heading h1{font-size:22px;line-height:1.1;letter-spacing:-1.2px;margin:0 0 5px;font-weight:850}
         .page-heading p{margin:0;color:#34343d;font-size:11px}
@@ -88,8 +88,8 @@
         .pagination-wrap .page-link{padding:8px 13px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid #f3dce0;font-size:12px;color:var(--ink);text-decoration:none}
         .pagination-wrap .active .page-link{background:var(--red);border-color:var(--red);color:#fff}
         @media(max-width:1250px){.layout{grid-template-columns:200px minmax(0,1fr);gap:16px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{grid-template-columns:minmax(144px,1fr) 120px 128px 80px}}
-        @media(max-width:900px){body{background-attachment:scroll}.layout{grid-template-columns:1fr;padding:8px}.sidebar{position:relative;top:auto;height:auto;min-height:0;padding:14px 11px;border-radius:21px}.brand{padding:0 8px 16px}.brand img{height:35px}.menu-label{font-size:10px;padding:0 10px 11px}.nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nav a{padding:10px 11px;font-size:13px}.logout-form{margin-top:11px}.logout{padding:11px 16px;font-size:13px}main{padding:13px 3px}.page-heading{margin-bottom:16px}.page-heading h1{font-size:19px}.page-heading p{font-size:10px}.toolbar{grid-template-columns:1fr 1fr;height:32px}.search{grid-column:1/-1;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:560px){.page-heading{display:block}.page-heading h1{font-size:18px}.page-heading p{font-size:10px}.primary{margin-top:10px;padding:8px 14px;font-size:11px}.toolbar{grid-template-columns:1fr 1fr;gap:6px;height:30px}.select{min-width:0;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.product-card{padding:6px;border-radius:13px}.product-image{height:80px}.product-info h3{font-size:10px}.product-info p{font-size:9px}.actions{gap:4px;padding:0}.toggle{width:35px;height:21px}.toggle span{width:14px;height:14px}.toggle.on span{transform:translateX(14px)}.action-btn{height:30px;width:30px}.action-btn svg{width:14px;height:14px}.product-list .product-card{grid-template-columns:64px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:29px}.nav a{font-size:10px}}
+        @media(max-width:900px){body{background-attachment:scroll}.layout{grid-template-columns:1fr;padding:8px}.sidebar{position:relative;top:auto;height:auto;min-height:0;padding:14px 11px;border-radius:21px}.brand{padding:0 8px 16px}.brand img{height:35px}.menu-label{font-size:10px;padding:0 10px 11px}.nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nav a{padding:10px 11px;font-size:13px}.logout-form{margin-top:11px}.logout{padding:11px 16px;font-size:13px}main{padding:0}.page-heading{margin-bottom:16px}.page-heading h1{font-size:19px}.page-heading p{font-size:10px}.toolbar{grid-template-columns:1fr 1fr;height:32px}.search{grid-column:1/-1;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:18px}.page-heading p{font-size:10px}.primary{margin-top:10px;padding:8px 14px;font-size:11px}.toolbar{grid-template-columns:1fr 1fr;gap:6px;height:30px}.select{min-width:0;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.product-card{padding:6px;border-radius:13px}.product-image{height:80px}.product-info h3{font-size:10px}.product-info p{font-size:9px}.actions{gap:4px;padding:0}.toggle{width:35px;height:21px}.toggle span{width:14px;height:14px}.toggle.on span{transform:translateX(14px)}.action-btn{height:30px;width:30px}.action-btn svg{width:14px;height:14px}.product-list .product-card{grid-template-columns:64px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:29px}.nav a{font-size:10px}}
         @media(max-width:400px){.product-grid{grid-template-columns:1fr!important}}
     </style>
 </head>
@@ -120,15 +120,17 @@
     </aside>
 
     <main>
-        @isset($header)
-            <div class="mb-6">{{ $header }}</div>
-        @endisset
+        <div class="main-wrapper">
+            @isset($header)
+                <div class="mb-6">{{ $header }}</div>
+            @endisset
 
-        @if (session('success'))
-            <div class="success-toast" role="status">{{ session('success') }}</div>
-        @endif
+            @if (session('success'))
+                <div class="success-toast" role="status">{{ session('success') }}</div>
+            @endif
 
-        {{ $slot }}
+            {{ $slot }}
+        </div>
     </main>
 </div>
 @stack('scripts')
