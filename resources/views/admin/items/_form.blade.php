@@ -1,6 +1,6 @@
 @if ($errors->any())
-    <div class="mb-5 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/30 px-4 py-3 text-sm text-[#991B1B]">
-        <ul class="list-disc list-inside">
+    <div class="item-form-errors" role="alert">
+        <ul>
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
@@ -8,83 +8,123 @@
     </div>
 @endif
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="space-y-4">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="item-form">
     @csrf
     @isset($item)
         @method('PUT')
     @endisset
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="name" class="block text-sm font-medium mb-1">Nama <span class="text-[#E30613]">*</span></label>
-            <input type="text" id="name" name="name" value="{{ old('name', $item->name ?? '') }}" maxlength="100" required
-                class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613]">
+    <div class="item-form-grid">
+        <div class="item-field">
+            <label for="name">Nama <span class="req">*</span></label>
+            <input type="text" id="name" name="name" value="{{ old('name', $item->name ?? '') }}" maxlength="100" placeholder="Nama produk" required>
         </div>
 
-        <div>
-            <label for="category_id" class="block text-sm font-medium mb-1">Kategori <span class="text-[#E30613]">*</span></label>
-            <select id="category_id" name="category_id" required
-                class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613]">
-                <option value="">-- Pilih Kategori --</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(old('category_id', $item->category_id ?? '') == $category->id)>{{ $category->name }}</option>
-                @endforeach
-            </select>
+        <div class="item-field">
+            <label for="category_id">Kategori <span class="req">*</span></label>
+            <div class="item-select">
+                <select id="category_id" name="category_id" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected(old('category_id', $item->category_id ?? '') == $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
 
-        <div>
-            <label for="brand" class="block text-sm font-medium mb-1">Merek <span class="text-[#E30613]">*</span></label>
-            <input type="text" id="brand" name="brand" value="{{ old('brand', $item->brand ?? '') }}" maxlength="50" required
-                class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613]">
+        <div class="item-field">
+            <label for="brand">Merek <span class="req">*</span></label>
+            <input type="text" id="brand" name="brand" value="{{ old('brand', $item->brand ?? '') }}" maxlength="50" placeholder="Merek produk" required>
         </div>
 
-        <div>
-            <label for="type" class="block text-sm font-medium mb-1">Tipe / Model <span class="text-[#E30613]">*</span></label>
-            <input type="text" id="type" name="type" value="{{ old('type', $item->type ?? '') }}" maxlength="50" required
-                class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613]">
+        <div class="item-field">
+            <label for="type">Tipe / Model <span class="req">*</span></label>
+            <input type="text" id="type" name="type" value="{{ old('type', $item->type ?? '') }}" maxlength="50" placeholder="Tipe atau model" required>
         </div>
     </div>
 
-    <div>
-        <label for="description" class="block text-sm font-medium mb-1">Deskripsi</label>
-        <textarea id="description" name="description" rows="3" maxlength="500"
-            class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613]">{{ old('description', $item->description ?? '') }}</textarea>
+    <div class="item-field">
+        <label for="description">Deskripsi</label>
+        <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Deskripsi singkat produk...">{{ old('description', $item->description ?? '') }}</textarea>
     </div>
 
-    <div>
-        <label for="specification" class="block text-sm font-medium mb-1">Spesifikasi (JSON)</label>
-        <textarea id="specification" name="specification" rows="3" placeholder='{"cpu":"Intel i7","ram":"16GB"}'
-            class="w-full rounded-md border-gray-300 focus:border-[#E30613] focus:ring-[#E30613] font-mono text-sm">{{ old('specification', isset($item) && $item->specification ? json_encode($item->specification) : '') }}</textarea>
+    <div class="item-field">
+        <label for="specification">Spesifikasi (JSON)</label>
+        <textarea id="specification" name="specification" rows="3" class="mono" placeholder='{"cpu":"Intel i7","ram":"16GB"}'>{{ old('specification', isset($item) && $item->specification ? json_encode($item->specification) : '') }}</textarea>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-        <div>
-            <label for="image" class="block text-sm font-medium mb-1">Gambar (jpg, png, max 2MB)</label>
-            <input type="file" id="image" name="image" accept="image/jpeg,image/png" class="w-full text-sm">
+    <div class="item-form-bottom">
+        <div class="item-field">
+            <label for="image">Gambar (jpg, png, max 2MB)</label>
+            <label for="image" class="item-file">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span class="item-file-text">Pilih gambar produk</span>
+            </label>
+            <input type="file" id="image" name="image" accept="image/jpeg,image/png" class="sr-only">
             @isset($item)
                 @if ($item->image_url)
-                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="mt-3 w-28 h-28 object-cover rounded" id="image-preview">
+                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="item-preview" id="image-preview">
                 @else
-                    <img src="" alt="Preview" class="mt-3 w-28 h-28 object-cover rounded hidden" id="image-preview">
+                    <img src="" alt="Preview" class="item-preview hidden" id="image-preview">
                 @endif
             @else
-                <img src="" alt="Preview" class="mt-3 w-28 h-28 object-cover rounded hidden" id="image-preview">
+                <img src="" alt="Preview" class="item-preview hidden" id="image-preview">
             @endisset
         </div>
 
-        <div class="pt-1">
-            <label class="inline-flex items-center gap-2 text-sm">
-                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $item->is_active ?? true)) class="rounded border-gray-300 text-[#E30613] focus:ring-[#E30613]">
-                Aktif (tampil di katalog)
-            </label>
-        </div>
+        <label class="item-active" for="is_active">
+            <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $item->is_active ?? true))>
+            <span>
+                <strong>Status Aktif</strong>
+                <small>Tampilkan produk di katalog</small>
+            </span>
+        </label>
     </div>
 
-    <div class="flex items-center gap-3 pt-2">
-        <button type="submit" class="btn-suntoyo px-5 py-2.5 text-sm">{{ $submitLabel }}</button>
-        <a href="{{ route('dashboard') }}" class="text-sm text-gray-600 hover:text-[#E30613]">Batal</a>
+    <div class="item-form-actions">
+        <button type="submit" class="primary">{{ $submitLabel }}</button>
+        <a href="{{ route('dashboard') }}" class="item-cancel">Batal</a>
     </div>
 </form>
+
+<style>
+.glass-form{border:1px solid rgba(255,255,255,.92);border-radius:27px;background:rgba(255,255,255,.62);box-shadow:0 14px 28px rgba(90,45,66,.10),inset 0 1px 0 #fff;backdrop-filter:blur(18px);padding:24px 26px}
+.item-form{display:grid;gap:16px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.item-form-errors{margin-bottom:16px;padding:12px 16px;border:1px solid rgba(239,68,68,.25);border-radius:16px;background:rgba(254,226,226,.55);color:#991b1b;font-size:11px;font-weight:650}
+.item-form-errors ul{margin:0;padding-left:18px}
+.item-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.item-field{display:grid;gap:7px;min-width:0}
+.item-field>label:first-child{font-size:11px;font-weight:750;color:#34343d}
+.req{color:var(--red)}
+.item-field input[type="text"],
+.item-field textarea,
+.item-select select{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:var(--ink);outline:0;transition:.2s}
+.item-field textarea{height:auto;padding:11px 14px;resize:vertical;line-height:1.5}
+.item-field input::placeholder,
+.item-field textarea::placeholder{color:#9a9ba6}
+.item-field input:focus,
+.item-field textarea:focus,
+.item-select select:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
+.item-select{position:relative}
+.item-select select{appearance:none;cursor:pointer;padding-right:34px}
+.item-select:after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.item-form-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.item-file{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px dashed rgba(227,6,19,.35);border-radius:13px;background:rgba(255,255,255,.55);cursor:pointer;transition:.2s;font-size:12px;font-weight:650;color:var(--red)}
+.item-file:hover{background:rgba(255,255,255,.85)}
+.item-file svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.item-preview{width:96px;height:96px;object-fit:contain;margin-top:10px;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.65)}
+.item-active{display:flex;align-items:center;gap:11px;padding:10px 14px;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.55);cursor:pointer;height:40px}
+.item-active input{width:16px;height:16px;accent-color:var(--red);cursor:pointer;flex:none}
+.item-active span{display:flex;flex-direction:column;line-height:1.25}
+.item-active strong{font-size:12px;font-weight:750;color:var(--ink)}
+.item-active small{font-size:10px;color:var(--muted)}
+.item-form-actions{display:flex;align-items:center;gap:16px;padding-top:6px}
+.item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.item-cancel:hover{color:var(--red)}
+@media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
+</style>
 
 @push('scripts')
 <script>
@@ -93,6 +133,7 @@
         if (e.target.files && e.target.files[0]) {
             preview.src = URL.createObjectURL(e.target.files[0]);
             preview.classList.remove('hidden');
+            document.querySelector('.item-file-text').textContent = e.target.files[0].name;
         }
     });
 </script>
