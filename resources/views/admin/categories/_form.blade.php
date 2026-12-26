@@ -19,11 +19,6 @@
         <input type="text" id="name" name="name" value="{{ old('name', $category->name ?? '') }}" maxlength="100" placeholder="Nama kategori" required>
     </div>
 
-    <div class="item-field">
-        <label for="description">Deskripsi</label>
-        <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Deskripsi singkat kategori...">{{ old('description', $category->description ?? '') }}</textarea>
-    </div>
-
     <div class="item-form-actions">
         <button type="submit" class="primary">{{ $submitLabel }}</button>
         <a href="{{ route('admin.categories.index') }}" class="item-cancel">Batal</a>
@@ -47,7 +42,7 @@
 .item-form-actions{display:flex;align-items:center;gap:12px;padding-top:4px}
 .item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
 .item-cancel:hover{color:var(--red)}
-.primary{height:44px;width:100%;border:0;border-radius:16px;padding:0 20px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:#fff;font-size:13px;font-weight:750;box-shadow:0 11px 22px rgba(210,17,43,.16);cursor:pointer;transition:.2s}
+.primary{height:38px;width:100%;border:0;border-radius:13px;padding:0 16px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:#fff;font-size:11px;font-weight:750;box-shadow:0 8px 16px rgba(210,17,43,.14);cursor:pointer;transition:.2s}
 .primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
 .item-cancel:hover{color:var(--red)}

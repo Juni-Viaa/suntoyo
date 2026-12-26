@@ -3,7 +3,6 @@
         <div class="page-heading">
             <div>
                 <h1>Tambah Kategori</h1>
-                <p>Tambahkan kategori produk baru ke katalog Suntoyo.</p>
             </div>
             <a href="{{ route('admin.categories.index') }}" class="logout" style="width:auto;padding:9px 16px;font-size:12px;text-decoration:none">← Kembali</a>
         </div>
