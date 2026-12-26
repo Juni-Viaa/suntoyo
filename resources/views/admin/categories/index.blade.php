@@ -102,8 +102,8 @@
 
     .glass-table th {
         text-align: left;
-        padding: 18px 25px;
-        font-size: 12px;
+        padding: 12px 16px;
+        font-size: 11px;
         font-weight: 750;
         color: var(--ink);
         white-space: nowrap;
@@ -116,7 +116,7 @@
 
     .glass-table th.actions-header {
         text-align: center;
-        width: 120px;
+        width: 100px;
     }
 
     .glass-table tbody tr {
@@ -133,8 +133,8 @@
     }
 
     .glass-table td {
-        padding: 16px 25px;
-        font-size: 12px;
+        padding: 10px 16px;
+        font-size: 11px;
         color: var(--ink);
         border-right: 1px solid rgba(255,255,255,.7);
     }
@@ -146,32 +146,39 @@
     .category-name {
         font-weight: 700;
         color: var(--ink);
-        min-width: 200px;
+        min-width: 150px;
     }
 
     .category-description {
         color: #555762;
-        max-width: 300px;
-        min-width: 200px;
+        max-width: 250px;
+        min-width: 150px;
     }
 
     .category-count {
         text-align: center;
         font-weight: 700;
-        min-width: 100px;
+        min-width: 80px;
         color: var(--red);
     }
 
     .category-actions {
         text-align: center;
-        width: 120px;
+        width: 100px;
+    }
+
+    .category-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
     }
 
     .category-actions .action-btn {
-        height: 38px;
-        width: 38px;
+        height: 32px;
+        width: 32px;
         border: none;
-        border-radius: 11px;
+        border-radius: 9px;
         background: rgba(225,225,230,.55);
         display: inline-grid;
         place-items: center;
@@ -179,7 +186,7 @@
         transition: .2s;
         text-decoration: none;
         color: var(--ink);
-        margin: 0 3px;
+        flex-shrink: 0;
     }
 
     .category-actions .edit-btn:hover {
@@ -197,13 +204,18 @@
     }
 
     .category-actions svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
         fill: none;
         stroke: currentColor;
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;
+    }
+
+    .delete-form {
+        display: inline;
+        margin: 0;
     }
 
     .pagination-info {
