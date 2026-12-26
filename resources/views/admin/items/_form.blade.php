@@ -29,6 +29,7 @@
                         <option value="{{ $category->id }}" @selected(old('category_id', $item->category_id ?? '') == $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
+                <div class="select-arrow"></div>
             </div>
         </div>
 
@@ -49,8 +50,9 @@
     </div>
 
     <div class="item-field">
-        <label for="specification">Spesifikasi (JSON)</label>
-        <textarea id="specification" name="specification" rows="3" class="mono" placeholder='{"cpu":"Intel i7","ram":"16GB"}'>{{ old('specification', isset($item) && $item->specification ? json_encode($item->specification) : '') }}</textarea>
+        <label for="specification">Spesifikasi</label>
+        <input type="hidden" name="specification" id="specification-value">
+        <div class="trix-content" id="specification-editor" style="min-height:100px;border:1px solid rgba(255,255,255,.92);border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);font-size:13px;color:#17171d;padding:12px"></div>
     </div>
 
     <div class="item-form-bottom">
@@ -96,20 +98,29 @@
 .item-field{display:grid;gap:7px;min-width:0}
 .item-field>label:first-child{font-size:11px;font-weight:750;color:#34343d}
 .req{color:var(--red)}
-.item-field input[type="text"],
-.item-field textarea,
-.item-select select{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:var(--ink);outline:0;transition:.2s}
-.item-field textarea{height:auto;padding:11px 14px;resize:vertical;line-height:1.5}
-.item-field input::placeholder,
-.item-field textarea::placeholder{color:#9a9ba6}
-.item-field input:focus,
-.item-field textarea:focus,
-.item-select select:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
-.item-select{position:relative}
-.item-select select{appearance:none;cursor:pointer;padding-right:34px}
+.item-field input[type="text"]{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:var(--ink);outline:0;transition:.2s}
+.item-field input:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
+.item-select{position:relative;width:100%}
+.item-select select{width:100%;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);padding:0 14px;height:40px;font:inherit;font-size:12px;color:#17171d;outline:0;cursor:pointer}
 .item-select:after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.trix-content{min-height:100px;border:1px solid rgba(255,255,255,.92);border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 6px 16px rgba(111,55,77,.06);font-size:13px;color:#17171d;padding:12px;outline:0;transition:.2s}
+.trix-content:focus{background:rgba(255,255,255,.92);border-color:rgba(227,6,19,.35);box-shadow:0 6px 18px rgba(227,6,19,.12)}
+.trix-content:empty:before{content:"Ketik spesifikasi produk...";color:#9a9ba6;opacity:.6;pointer-events:none;display:block}
+.trix-editor{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;color:#17171d;min-height:auto}
+.trix-bubble button{border-radius:8px;font-size:13px}
+.trix-toolbar{border-radius:14px 14px 0 0;border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.85);padding:8px 10px;margin:-1px -1px 0 -1px}
+.trix-toolbar .trix-button-group{gap:4px}
+.trix-toolbar .trix-button{border:0;padding:6px 10px;font-size:11px;color:#34343d;background:rgba(225,225,230,.7);border-radius:8px;cursor:pointer;font-weight:500}
+.trix-toolbar .trix-button:not(.trix-button--active):hover{background:rgba(225,225,230,.9)}
+.trix-toolbar .trix-button--active{background:#E30613;color:#fff;box-shadow:0 2px 6px rgba(227,6,19,.2)}
+.trix-content{border-radius:14px;margin-top:0}
+.trix-section{color:#555762}
 .item-form-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.item-form-actions{display:flex;align-items:center;gap:16px;padding-top:6px}
+.item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.item-cancel:hover{color:var(--red)}
+.primary{height:38px;border:0;border-radius:13px;padding:0 16px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:#fff;font-size:11px;font-weight:750;box-shadow:0 8px 16px rgba(210,17,43,.14);cursor:pointer;display:inline-block;transition:.2s}
+.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .item-file{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px dashed rgba(227,6,19,.35);border-radius:13px;background:rgba(255,255,255,.55);cursor:pointer;transition:.2s;font-size:12px;font-weight:650;color:var(--red)}
 .item-file:hover{background:rgba(255,255,255,.85)}
 .item-file svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -118,23 +129,47 @@
 .item-active{display:flex;align-items:center;gap:11px;padding:10px 14px;border:1px solid rgba(255,255,255,.92);border-radius:13px;background:rgba(255,255,255,.55);cursor:pointer;height:40px}
 .item-active input{width:16px;height:16px;accent-color:var(--red);cursor:pointer;flex:none}
 .item-active span{display:flex;flex-direction:column;line-height:1.25}
-.item-active strong{font-size:12px;font-weight:750;color:var(--ink)}
+.item-active strong{font-size:12px;font-weight:750;color:#17171d}
 .item-active small{font-size:10px;color:var(--muted)}
-.item-form-actions{display:flex;align-items:center;gap:16px;padding-top:6px}
-.item-cancel{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
-.item-cancel:hover{color:var(--red)}
 @media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
 </style>
 
 @push('scripts')
 <script>
-    document.getElementById('image').addEventListener('change', function (e) {
-        const preview = document.getElementById('image-preview');
-        if (e.target.files && e.target.files[0]) {
-            preview.src = URL.createObjectURL(e.target.files[0]);
-            preview.classList.remove('hidden');
-            document.querySelector('.item-file-text').textContent = e.target.files[0].name;
+document.addEventListener('DOMContentLoaded', function() {
+    const editor = new Trix.Editor({
+        textArea: document.getElementById('specification-editor')
+    });
+    editor.loadFromJSON({
+        body: new Trix.MarkupContriver().contrive({ html: {{ old('specification', isset($item) && $item->specification ? json_encode($item->specification, ENT_QUOTES|ENT_HTML45) : '') }} })
+    });
+    document.getElementById('specification-value').value = JSON.stringify(editor.getDocument().getJSON(), null, 2);
+    editor.addEventListener('trix-change', function() {
+        document.getElementById('specification-value').value = JSON.stringify(editor.getDocument().getJSON(), null, 2);
+    });
+    document.getElementById('specification-editor').addEventListener('trix-attachment-add', function(event) {
+        if (event.attachment.file) {
+            const formData = new FormData();
+            formData.append('image', event.attachment.file);
+            fetch('/upload-specification-image', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                event.attachment.setAttributes({ url: data.url });
+            });
         }
     });
+});
+document.getElementById('image').addEventListener('change', function (e) {
+    const preview = document.getElementById('image-preview');
+    if (e.target.files && e.target.files[0]) {
+        preview.src = URL.createObjectURL(e.target.files[0]);
+        preview.classList.remove('hidden');
+        document.querySelector('.item-file-text').textContent = e.target.files[0].name;
+    }
+});
 </script>
 @endpush
