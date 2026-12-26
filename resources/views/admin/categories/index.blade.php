@@ -17,7 +17,7 @@
                 <button type="button" class="search-clear" aria-label="Hapus pencarian" onclick="document.getElementById('categorySearch').value='';this.style.display='none'">×</button>
             </label>
             
-            <div class="pagination-info">{{ $categories->total() }} kategori ditemukan</div>
+            <div class="pagination-info">{{ $categories->count() }} kategori ditemukan</div>
         </div>
 
         <table class="glass-table">
