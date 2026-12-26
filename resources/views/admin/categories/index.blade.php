@@ -158,9 +158,6 @@
         font-weight: 700;
         min-width: 80px;
         color: var(--red);
-        display: flex;
-        align-items: center;
-        justify-content: center;
     }
 
     .category-actions {
