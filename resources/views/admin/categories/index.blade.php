@@ -63,7 +63,7 @@
             </tbody>
         </table>
 
-        @if($categories->hasPages())
+        @if(false)
             <div class="pagination-wrap">
                 {{ $categories->links() }}
             </div>
