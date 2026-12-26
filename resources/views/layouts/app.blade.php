@@ -122,7 +122,7 @@
     <main>
         <div class="main-wrapper">
             @isset($header)
-                <div class="mb-6">{{ $header }}</div>
+                <div class="py-3">{{ $header }}</div>
             @endisset
 
             @if (session('success'))
