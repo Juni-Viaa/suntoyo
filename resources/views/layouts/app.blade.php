@@ -45,6 +45,7 @@
         .search-clear:hover{background:rgba(0,0,0,.08);color:var(--ink)}
         .select{padding:0 14px;position:relative}
         .select select{appearance:none;border:0;outline:0;background:transparent;width:100%;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+        .select select option{background:rgba(255,255,255,.75);backdrop-filter:blur(20px);color:var(--ink);padding:10px 14px;border-radius:12px;font-size:12px;border:1px solid rgba(255,255,255,.9)}
         .select:after{content:"";position:absolute;right:14px;width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);pointer-events:none;top:14px}
         .view-switch{padding:2px;gap:2px;border-radius:15px;display:flex;align-items:center;justify-content:center}
         .view-switch button{border:0;background:transparent;border-radius:11px;flex:1;height:33px;cursor:pointer;color:#25252c;display:flex;align-items:center;justify-content:center}
