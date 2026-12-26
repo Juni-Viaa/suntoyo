@@ -24,7 +24,7 @@
             <thead>
                 <tr>
                     <th>Nama</th>
-                    <th>Jumlah Item</th>
+                    <th class="count-header">Jumlah Item</th>
                     <th class="actions-header">Aksi</th>
                 </tr>
             </thead>
@@ -115,6 +115,10 @@
     .glass-table th.actions-header {
         text-align: center;
         width: 100px;
+    }
+
+    .glass-table th.count-header {
+        text-align: center;
     }
 
     .glass-table tbody tr {
