@@ -124,23 +124,17 @@
 .item-active small{font-size:10px;color:var(--muted)}
 .tinymce-container{min-height:150px}
 .tinymce-embedded{min-height:150px;box-sizing:border-box;outline:0;font-size:13px;color:#17171d;line-height:1.6}
-#specification{display:none}
+#specification{display:none !important}
 @media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
 </style>
 
 @push('scripts')
 <script>
-tinymce.init({
-    selector: '#specification',
-    api_key: 'ihq1lmzs0fle99t5oa92322p45od1vaiwsec9sb53x6cinn8',
-    menubar: false,
-    plugins: 'lists link image table code help wordcount',
-    toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat',
-    content_style: 'body { font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:#17171d; font-size:13px; line-height:1.6; }',
-    content_class: 'tinymce-embedded',
-    placeholder: 'Ketik spesifikasi produk...',
-    min_height: 150
-});
+  tinymce.init({
+    selector: 'textarea',
+    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+    toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+  });
 document.getElementById('image').addEventListener('change', function (e) {
     const preview = document.getElementById('image-preview');
     if (e.target.files && e.target.files[0]) {
