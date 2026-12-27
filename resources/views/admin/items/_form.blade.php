@@ -132,6 +132,7 @@
 <script>
 tinymce.init({
     selector: '#specification',
+    api_key: 'ihq1lmzs0fle99t5oa92322p45od1vaiwsec9sb53x6cinn8',
     menubar: false,
     plugins: 'lists link image table code help wordcount',
     toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat',
