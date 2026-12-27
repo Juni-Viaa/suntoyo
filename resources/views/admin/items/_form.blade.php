@@ -132,6 +132,7 @@
 <script>
   tinymce.init({
     selector: 'textarea',
+    api_key: 'ihq1lmzs0fle99t5oa92322p45od1vaiwsec9sb53x6cinn8',
     plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
     toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
   });
