@@ -46,41 +46,6 @@
         </div>
     </section>
 
-    <!-- BENEFITS -->
-    <section class="benefits glass">
-        <div class="benefit">
-            <i class="fa-solid fa-boxes-stacked"></i>
-            <div>
-                <strong>Katalog Lengkap</strong>
-                <small>Item aktif selalu diperbarui</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <div>
-                <strong>Pencarian Cepat</strong>
-                <small>Cari dan filter berdasarkan kategori</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-circle-info"></i>
-            <div>
-                <strong>Detail Jelas</strong>
-                <small>Merek, tipe, dan spesifikasi</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-shield-halved"></i>
-            <div>
-                <strong>Akses Terbuka</strong>
-                <small>Lihat katalog tanpa login</small>
-            </div>
-        </div>
-    </section>
-
     <!-- CATEGORY -->
     <section class="section" id="kategori">
         <div class="section-heading">
@@ -109,35 +74,10 @@
         </div>
     </section>
 
-    <!-- PROMO -->
-    <section class="section" id="promo">
-        <div class="flash-header">
-            <h2><i class="fa-solid fa-bolt"></i> Katalog Pilihan Hari Ini</h2>
-
-            <div class="timer">
-                Pembaruan katalog dalam
-                <span id="hours">06</span> :
-                <span id="minutes">14</span> :
-                <span id="seconds">27</span>
-            </div>
-        </div>
-
-        <div class="flash-banner">
-            <div>
-                <h3>Suntoyo Indonesia</h3>
-                <p>Temukan item POS terbaik dari berbagai kategori dalam satu katalog.</p>
-            </div>
-
-            <i class="fa-solid fa-tags"></i>
-
-            <a href="#produk">Lihat Produk →</a>
-        </div>
-    </section>
-
     <!-- PRODUCT -->
     <section class="section" id="produk">
         <div class="section-heading">
-            <h2>Produk Pilihan</h2>
+            <h2>Produk</h2>
             <span class="see-all">{{ $items->total() }} item ditemukan</span>
         </div>
 
@@ -181,22 +121,3 @@
         @endif
     </section>
 @endsection
-
-@push('scripts')
-<script>
-    let remaining = 6 * 3600 + 14 * 60 + 27;
-
-    function updateCountdown() {
-        if (remaining <= 0) remaining = 6 * 3600;
-
-        document.getElementById('hours').textContent = String(Math.floor(remaining / 3600)).padStart(2, '0');
-        document.getElementById('minutes').textContent = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
-        document.getElementById('seconds').textContent = String(remaining % 60).padStart(2, '0');
-
-        remaining--;
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-</script>
-@endpush

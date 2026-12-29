@@ -15,7 +15,11 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()?->is_admin) {
+        if (! $request->user()) {
+            return redirect('/login');
+        }
+
+        if (! $request->user()->is_admin) {
             return redirect('/catalog');
         }
 

@@ -26,17 +26,18 @@ class ItemTest extends TestCase
         $this->assertNull($item->image_url);
     }
 
-    public function test_specification_is_cast_to_array(): void
+    public function test_specification_is_stored_as_html(): void
     {
         $category = Category::create(['name' => 'Elektronik']);
+        $spec = '<ul><li><strong>CPU:</strong> i7</li><li><strong>RAM:</strong> 16GB</li></ul>';
         $item = Item::create([
             'category_id' => $category->id,
             'name' => 'Laptop Pro',
             'brand' => 'Samsung',
             'type' => 'Book',
-            'specification' => ['cpu' => 'i7', 'ram' => '16GB'],
+            'specification' => $spec,
         ]);
 
-        $this->assertSame(['cpu' => 'i7', 'ram' => '16GB'], $item->fresh()->specification);
+        $this->assertSame($spec, $item->fresh()->specification);
     }
 }

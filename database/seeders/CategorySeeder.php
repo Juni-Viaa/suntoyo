@@ -9,7 +9,15 @@ class CategorySeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Elektronik', 'Peralatan Rumah', 'Aksesoris'] as $name) {
+        foreach ([
+            'POS Android',
+            'POS Windows',
+            'Kiosk',
+            'Barcode Scanner',
+            'Barcode Printer',
+            'Receipt Printer',
+            'Mobile Computer',
+        ] as $name) {
             Category::firstOrCreate(['name' => $name]);
         }
     }

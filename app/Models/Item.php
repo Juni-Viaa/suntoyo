@@ -26,7 +26,7 @@ class Item extends Model
     protected function casts(): array
     {
         return [
-            'specification' => 'array',
+            'specification' => 'string',
             'is_active' => 'boolean',
         ];
     }

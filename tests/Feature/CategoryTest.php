@@ -24,7 +24,6 @@ class CategoryTest extends TestCase
     {
         $this->actingAs($this->admin)->post('/admin/categories', [
             'name' => 'Elektronik',
-            'description' => 'Perangkat elektronik',
         ])->assertRedirect(route('admin.categories.index'));
 
         $this->assertDatabaseHas('categories', ['name' => 'Elektronik']);

@@ -94,6 +94,61 @@
             background: linear-gradient(135deg, #ff4757, var(--primary));
         }
 
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: .2s;
+            background: transparent;
+            color: #333;
+        }
+
+        .dropdown-toggle:hover {
+            color: white;
+            background: linear-gradient(135deg, #ff4757, var(--primary));
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            min-width: 200px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            padding: 8px;
+            display: none;
+            z-index: 50;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text);
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
         .search-box {
             flex: 1;
             max-width: 350px;
@@ -550,6 +605,7 @@
     </style>
 </head>
 <body>
+@include('partials.skeleton')
 
 <!-- NAVBAR -->
 <header class="navbar">
@@ -560,9 +616,20 @@
 
         <nav class="nav-links">
             <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.index') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('catalog.index') }}#kategori">Kategori <i class="fa-solid fa-chevron-down"></i></a>
-            <a href="{{ route('catalog.index') }}#promo">Promo</a>
-            <a href="#footer">Bantuan</a>
+            <a href="{{ route('catalog.index') }}#produk">Produk</a>
+            <div class="dropdown">
+                <button class="dropdown-toggle">
+                    Kategori <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="{{ route('catalog.index') }}">Semua Kategori</a>
+                    @foreach ($categories as $category)
+                        <a href="{{ route('catalog.index', ['category' => $category->id]) }}">
+                            {{ $category->name }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
         </nav>
 
         <form method="GET" action="{{ route('catalog.index') }}" class="search-box" role="search">
@@ -573,14 +640,6 @@
             <input type="search" id="searchInput" name="search" value="{{ request('search') }}"
                 placeholder="Cari produk berdasarkan nama...">
         </form>
-
-        <div class="nav-actions">
-            <a href="{{ Auth::check() && Auth::user()->is_admin ? route('dashboard') : route('login') }}"
-               class="btn btn-primary">
-                <i class="fa-solid fa-right-to-bracket"></i>
-                {{ Auth::check() && Auth::user()->is_admin ? 'Dashboard Admin' : 'Login Admin' }}
-            </a>
-        </div>
     </div>
 </header>
 
@@ -603,25 +662,39 @@
         </div>
 
         <div>
-            <h3>Marketplace</h3>
-            <a href="{{ route('catalog.index') }}">Katalog Produk</a>
-            <a href="{{ route('catalog.index') }}#kategori">Kategori Produk</a>
-            <a href="{{ route('catalog.index') }}#promo">Promo</a>
-        </div>
-
-        <div>
-            <h3>Bantuan</h3>
-            <a href="{{ route('catalog.index') }}">Cara Melihat Katalog</a>
-            <a href="{{ route('login') }}">Login Admin</a>
-        </div>
-
-        <div>
-            <h3>Suntoyo</h3>
-            <a href="{{ route('catalog.index') }}">Beranda</a>
-            <a href="{{ route('catalog.index') }}#produk">Produk Pilihan</a>
+            <h3>Kontak</h3>
+            <p>Jl. Teuku Umar, Komplek Asean No. 6, Pelita, Batam, Kepulauan Riau</p>
+            <p>No HP: 0811 771 786</p>
+            <p>Email: suntoyoid@yahoo.com</p>
         </div>
     </div>
 </footer>
+
+<script>
+    // Toggle dropdown kategori saat ditekan
+    document.addEventListener('click', function(e) {
+        const dropdown = e.target.closest('.dropdown');
+        if (!dropdown) return;
+
+        const isOpen = dropdown.classList.contains('active');
+        const allDropdowns = document.querySelectorAll('.dropdown');
+
+        // Tutup dropdown lain
+        allDropdowns.forEach(d => d.classList.remove('active'));
+
+        // Buka/toggle dropdown yang diklik
+        if (!isOpen) {
+            dropdown.classList.add('active');
+        }
+    });
+
+    // Tutup dropdown saat klik di luar area dropdown
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown')) {
+            document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+        }
+    });
+</script>
 
 @stack('scripts')
 </body>

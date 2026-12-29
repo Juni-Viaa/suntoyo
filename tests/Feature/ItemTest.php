@@ -29,7 +29,7 @@ class ItemTest extends TestCase
             'brand' => 'Samsung',
             'type' => 'Galaxy Book',
             'description' => 'Laptop bisnis',
-            'specification' => '{"ram":"16GB","storage":"512GB"}',
+            'specification' => '<ul><li><strong>RAM:</strong> 16GB</li><li><strong>Storage:</strong> 512GB</li></ul>',
             'category_id' => $category->id,
             'is_active' => 1,
         ], $overrides);
@@ -58,7 +58,7 @@ class ItemTest extends TestCase
         $item = Item::first();
         $this->assertNotNull($item->image_path);
         Storage::disk('public')->assertExists($item->image_path);
-        $this->assertSame(['ram' => '16GB', 'storage' => '512GB'], $item->specification);
+        $this->assertSame('<ul><li><strong>RAM:</strong> 16GB</li><li><strong>Storage:</strong> 512GB</li></ul>', $item->specification);
     }
 
     public function test_create_item_validates_required_fields_and_image(): void
@@ -79,11 +79,11 @@ class ItemTest extends TestCase
 
         $this->actingAs($this->admin)->put('/admin/items/'.$item->id, $this->payload($category, [
             'name' => 'Laptop Update',
-            'specification' => '{"ram":"32GB"}',
+            'specification' => '<ul><li><strong>RAM:</strong> 32GB</li></ul>',
         ]))->assertRedirect(route('dashboard'));
 
         $this->assertDatabaseHas('items', ['id' => $item->id, 'name' => 'Laptop Update']);
-        $this->assertSame(['ram' => '32GB'], $item->fresh()->specification);
+        $this->assertSame('<ul><li><strong>RAM:</strong> 32GB</li></ul>', $item->fresh()->specification);
     }
 
     public function test_admin_can_toggle_item_status(): void
@@ -125,6 +125,18 @@ class ItemTest extends TestCase
             ->assertOk()
             ->assertSee('Kipas Angin')
             ->assertDontSee('Laptop Pro');
+    }
+
+    public function test_admin_can_sort_items_by_name(): void
+    {
+        $category = Category::create(['name' => 'Elektronik']);
+
+        Item::create($this->payload($category, ['name' => 'Zebra Item']));
+        Item::create($this->payload($category, ['name' => 'Alpha Item']));
+
+        $this->actingAs($this->admin)->get('/admin/dashboard?sort=az')
+            ->assertOk()
+            ->assertSeeInOrder(['Alpha Item', 'Zebra Item']);
     }
 
     public function test_admin_can_render_create_and_edit_forms(): void

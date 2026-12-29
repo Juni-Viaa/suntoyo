@@ -14,21 +14,30 @@ class ItemController extends Controller
 {
     public function index(): View
     {
-        $query = Item::with('category')->latest();
+        $validated = request()->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'string', 'max:10'],
+            'sort' => ['nullable', 'in:0,az,za'],
+            'per_page' => ['nullable', 'integer', 'in:10,25,50'],
+        ]);
 
-        if (request()->filled('search')) {
-            $query->where('name', 'like', '%'.request('search').'%');
+        $query = Item::with('category');
+
+        if (isset($validated['search'])) {
+            $query->where('name', 'like', '%'.$validated['search'].'%');
         }
 
-        if (request()->filled('category')) {
-            $query->where('category_id', request('category'));
+        if (isset($validated['category']) && $validated['category'] !== '0') {
+            $query->where('category_id', $validated['category']);
         }
 
-        $perPage = in_array(request()->integer('per_page'), [10, 25, 50], true)
-            ? request()->integer('per_page')
-            : 10;
+        match ($validated['sort'] ?? null) {
+            'az' => $query->orderBy('name'),
+            'za' => $query->orderByDesc('name'),
+            default => $query->latest(),
+        };
 
-        $items = $query->paginate($perPage)->withQueryString();
+        $items = $query->paginate($validated['per_page'] ?? 10)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
         return view('admin.items.index', compact('items', 'categories'));
@@ -44,13 +53,17 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request): RedirectResponse
     {
         $data = $request->safe()->except(['image', 'is_active']);
-        $data['specification'] = $request->filled('specification')
-            ? json_decode($request->input('specification'), true)
-            : null;
         $data['is_active'] = $request->has('is_active') ? $request->boolean('is_active') : true;
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('items', 'public');
+            $file = $request->file('image');
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/jpg'];
+            
+            if (!in_array($file->getMimeType(), $allowedMimes)) {
+                return redirect()->back()->with('error', 'Tipe file tidak diizinkan. Hanya JPG, JPEG, PNG yang diperbolehkan.');
+            }
+            
+            $data['image_path'] = $file->store('items', 'public');
         }
 
         Item::create($data);
@@ -69,16 +82,21 @@ class ItemController extends Controller
     public function update(UpdateItemRequest $request, Item $item): RedirectResponse
     {
         $data = $request->safe()->except(['image', 'is_active']);
-        $data['specification'] = $request->filled('specification')
-            ? json_decode($request->input('specification'), true)
-            : null;
         $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
             if ($item->image_path) {
                 \Illuminate\Support\Facades\Storage::disk('public')->delete($item->image_path);
             }
-            $data['image_path'] = $request->file('image')->store('items', 'public');
+            
+            $file = $request->file('image');
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/jpg'];
+            
+            if (!in_array($file->getMimeType(), $allowedMimes)) {
+                return redirect()->back()->with('error', 'Tipe file tidak diizinkan. Hanya JPG, JPEG, PNG yang diperbolehkan.');
+            }
+            
+            $data['image_path'] = $file->store('items', 'public');
         }
 
         $item->update($data);

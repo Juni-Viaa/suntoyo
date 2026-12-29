@@ -52,7 +52,7 @@
 
     <div class="item-field">
         <label for="specification">Spesifikasi</label>
-        <textarea id="specification" name="specification" rows="3" placeholder="Ketik spesifikasi produk...">{{ old('specification', isset($item) && $item->specification ? $item->specification : '') }}</textarea>
+        <textarea id="specification" name="specification" rows="6" placeholder="Ketik spesifikasi produk...">{{ old('specification', $item->specification ?? '') }}</textarea>
     </div>
 
     <div class="item-form-bottom">
@@ -124,7 +124,6 @@
 .item-active small{font-size:10px;color:var(--muted)}
 .tinymce-container{min-height:150px}
 .tinymce-embedded{min-height:150px;box-sizing:border-box;outline:0;font-size:13px;color:#17171d;line-height:1.6}
-#specification{display:none !important}
 @media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
 </style>
 

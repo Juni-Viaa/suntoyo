@@ -9,7 +9,7 @@
         </button>
         <div class="select-menu" role="listbox">
             @foreach ($options as $optValue => $optLabel)
-                <button type="button" class="select-option {{ $optValue === $value ? 'selected' : '' }}" data-value="{{ $optValue }}" role="option" aria-selected="{{ $optValue === $value ? 'true' : 'false' }}">
+                <button type="button" class="select-option {{ (string) $optValue === (string) $value ? 'selected' : '' }}" data-value="{{ $optValue }}" role="option" aria-selected="{{ (string) $optValue === (string) $value ? 'true' : 'false' }}">
                     {{ $optLabel }}
                 </button>
             @endforeach

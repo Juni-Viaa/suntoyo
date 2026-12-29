@@ -95,6 +95,8 @@
     </style>
 </head>
 <body>
+@include('partials.skeleton')
+
 <div class="layout">
     <aside class="sidebar">
         <a href="{{ route('dashboard') }}" class="brand">

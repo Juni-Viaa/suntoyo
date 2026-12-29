@@ -1,11 +1,14 @@
 @extends('layouts.catalog')
 
 @section('content')
-    <a href="{{ route('catalog.index') }}" class="text-sm text-[#E30613] hover:underline">&larr; Kembali ke Katalog</a>
+    <a href="{{ route('catalog.index') }}" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-[var(--glass)] backdrop-blur-sm border border-[var(--border)] rounded-lg text-sm font-medium text-[#E30613] hover:bg-white hover:border-white transition-all duration-200">
+        <i class="fa-solid fa-arrow-left"></i>
+        Kembali ke Katalog
+    </a>
 
     <div class="glass-card p-6 mt-4 grid grid-cols-1 md:grid-cols-2 gap-8">
         @if ($item->image_url)
-            <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="w-full h-96 object-cover rounded-lg">
+            <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="w-full h-96 object-contain rounded-lg">
         @else
             <div class="w-full h-96 bg-[#E30613]/10 flex items-center justify-center text-[#E30613]/40 text-7xl font-bold rounded-lg">
                 {{ strtoupper(substr($item->name, 0, 1)) }}
@@ -22,19 +25,14 @@
             @if ($item->description)
                 <div class="mt-6">
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Deskripsi</h2>
-                    <p class="text-gray-700 leading-relaxed">{{ $item->description }}</p>
+                    <div class="prose prose-sm text-gray-700">{!! $item->description !!}</div>
                 </div>
             @endif
 
             @if ($item->specification)
                 <div class="mt-6">
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Spesifikasi</h2>
-                    <dl class="grid grid-cols-2 gap-2 text-sm">
-                        @foreach ($item->specification as $key => $value)
-                            <dt class="font-medium text-gray-700 capitalize">{{ str_replace('_', ' ', $key) }}</dt>
-                            <dd class="text-gray-600">{{ is_array($value) ? json_encode($value) : $value }}</dd>
-                        @endforeach
-                    </dl>
+                    <div class="prose prose-sm text-gray-700">{!! $item->specification !!}</div>
                 </div>
             @endif
         </div>

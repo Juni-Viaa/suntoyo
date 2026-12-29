@@ -67,7 +67,7 @@ class CatalogTest extends TestCase
             'name' => 'Laptop Pro',
             'brand' => 'Samsung',
             'type' => 'Book',
-            'specification' => ['ram' => '16GB'],
+            'specification' => '<ul><li><strong>RAM:</strong> 16GB</li></ul>',
         ]);
         $inactive = Item::create([
             'category_id' => $category->id,

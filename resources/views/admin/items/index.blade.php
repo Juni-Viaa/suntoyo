@@ -20,7 +20,7 @@
 
         <x-custom-select 
             name="category" 
-            :options="array_merge(['0' => 'Semua Kategori'], $categories->pluck('name', 'id')->toArray())"
+            :options="['0' => 'Semua Kategori'] + $categories->pluck('name', 'id')->toArray()"
             :value="request('category', '')"
         />
 

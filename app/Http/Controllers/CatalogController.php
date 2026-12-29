@@ -36,6 +36,8 @@ class CatalogController extends Controller
     {
         abort_unless($item->is_active, 404);
 
-        return view('catalog.show', compact('item'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('catalog.show', compact('item', 'categories'));
     }
 }

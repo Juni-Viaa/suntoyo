@@ -23,6 +23,8 @@
         </style>
     </head>
     <body>
+        @include('partials.skeleton')
+
         <div class="guest-page">
             <div class="guest-shell">
                 <div class="guest-logo">
