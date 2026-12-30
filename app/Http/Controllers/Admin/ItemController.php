@@ -69,10 +69,7 @@ class ItemController extends Controller
 
     public function store(StoreItemRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except(['image', 'is_active']);
-        $data['specification'] = $request->filled('specification')
-            ? json_decode($request->input('specification'), true)
-            : null;
+        $data = $request->validated();
         $data['is_active'] = $request->has('is_active') ? $request->boolean('is_active') : true;
 
         if ($request->hasFile('image')) {
@@ -94,10 +91,7 @@ class ItemController extends Controller
 
     public function update(UpdateItemRequest $request, Item $item): RedirectResponse
     {
-        $data = $request->safe()->except(['image', 'is_active']);
-        $data['specification'] = $request->filled('specification')
-            ? json_decode($request->input('specification'), true)
-            : null;
+        $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
