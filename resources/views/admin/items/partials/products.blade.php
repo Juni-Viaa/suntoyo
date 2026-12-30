@@ -48,5 +48,5 @@
 @endforelse
 
 @if ($items->hasPages())
-    <div class="pagination-wrap">{{ $items->links() }}</div>
+    <div class="pagination-wrap" style="grid-column: 1 / -1;">{{ $items->links() }}</div>
 @endif
