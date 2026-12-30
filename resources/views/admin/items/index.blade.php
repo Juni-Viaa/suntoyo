@@ -125,16 +125,18 @@
             if (!form.classList.contains('toggle-form')) return;
             e.preventDefault();
             
-            const itemId = form.dataset.itemId;
             const btn = form.querySelector('.toggle');
+            const formData = new FormData(form);
+            formData.set('_method', 'PATCH');
             
             fetch(form.action, {
                 method: 'POST',
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json'
                 },
-                body: new FormData(form)
+                body: formData
             })
             .then(res => res.json())
             .then(data => {
@@ -143,8 +145,8 @@
                     btn.setAttribute('aria-checked', data.is_active ? 'true' : 'false');
                 }
             })
-            .catch(() => { /* handle error */ });
-        });
+            .catch(err => console.error('Toggle error:', err));
+        }, true);
 
         attachPagination();
     </script>
