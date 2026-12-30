@@ -113,7 +113,7 @@
             .menu-label{font-size:11px;padding:0 9px 10px}
             .nav{grid-template-columns:1fr;gap:6px}
             .nav a{padding:12px 13px;font-size:13px}
-            .logout-form{margin-top:20px}
+            .logout-form{margin-top:20px; margin-bottom:auto}
             .logout{padding:12px 18px;font-size:13px}
             main{padding:0}
             .page-heading{margin-bottom:15px;padding-block:12px}
