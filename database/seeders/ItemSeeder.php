@@ -24,25 +24,19 @@ class ItemSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
-            $categoryId = $uuidToId[$item['category_id']] ?? null;
-            if (!$categoryId) {
+            $existing = Item::where('name', $item['name'])->first();
+            if (!$existing) {
                 continue;
             }
 
             $specHtml = $this->buildSpecificationHtml($item['specification'] ?? []);
+            if ($specHtml === '') {
+                continue;
+            }
 
-            Item::updateOrCreate(
-                ['name' => $item['name']],
-                [
-                    'category_id' => $categoryId,
-                    'brand' => $item['brand'],
-                    'type' => $item['type'],
-                    'description' => $item['description'] ?? null,
-                    'specification' => $specHtml,
-                    'image_path' => str_replace('/storage/', '', $item['image_path'] ?? ''),
-                    'is_active' => $item['is_active'] ?? true,
-                ]
-            );
+            $existing->update([
+                'specification' => $specHtml,
+            ]);
         }
     }
 
@@ -52,16 +46,27 @@ class ItemSeeder extends Seeder
             return '';
         }
 
-        $rows = '';
+        $listItems = '';
         foreach ($spec as $key => $value) {
-            $label = ucwords(str_replace('_', ' ', $key));
-            $displayValue = is_array($value) ? implode(', ', $value) : $value;
-            if ($displayValue === null || $displayValue === '') {
+            if (is_array($value)) {
+                foreach ($value as $entry) {
+                    if ($entry === null || $entry === '') {
+                        continue;
+                    }
+                    $label = e(ucwords(str_replace('_', ' ', (string) $entry)));
+                    $listItems .= "<li>{$label}</li>";
+                }
                 continue;
             }
-            $rows .= "<tr><td><strong>{$label}</strong></td><td>{$displayValue}</td></tr>";
+
+            if ($value === null || $value === '') {
+                continue;
+            }
+            $label = e(ucwords(str_replace('_', ' ', (string) $key)));
+            $displayValue = e((string) $value);
+            $listItems .= "<li><strong>{$label}:</strong> {$displayValue}</li>";
         }
 
-        return $rows ? "<table style=\"width:100%;border-collapse:collapse\">{$rows}</table>" : '';
+        return $listItems ? "<ul>{$listItems}</ul>" : '';
     }
 }
