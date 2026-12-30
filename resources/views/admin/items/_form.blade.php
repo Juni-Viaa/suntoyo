@@ -47,12 +47,12 @@
 
     <div class="item-field">
         <label for="description">Deskripsi</label>
-        <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Deskripsi singkat produk...">{{ old('description', $item->description ?? '') }}</textarea>
+        <textarea id="description" name="description" rows="4" maxlength="5000" placeholder="Deskripsi produk...">{{ old('description', $item->description ?? '') }}</textarea>
     </div>
 
     <div class="item-field">
         <label for="specification">Spesifikasi</label>
-        <textarea id="specification" name="specification" rows="3" placeholder="Ketik spesifikasi produk...">{{ old('specification', isset($item) && $item->specification ? $item->specification : '') }}</textarea>
+        <textarea id="specification" name="specification" rows="6" placeholder="Spesifikasi produk dalam format tabel HTML...">{{ old('specification', isset($item) && $item->specification ? $item->specification : '') }}</textarea>
     </div>
 
     <div class="item-form-bottom">
@@ -124,17 +124,17 @@
 .item-active small{font-size:10px;color:var(--muted)}
 .tinymce-container{min-height:150px}
 .tinymce-embedded{min-height:150px;box-sizing:border-box;outline:0;font-size:13px;color:#17171d;line-height:1.6}
-#specification{display:none !important}
 @media(max-width:720px){.glass-form{padding:18px;border-radius:23px}.item-form-grid,.item-form-bottom{grid-template-columns:1fr}}
 </style>
 
 @push('scripts')
 <script>
   tinymce.init({
-    selector: 'textarea',
+    selector: '#description, #specification',
     api_key: 'ihq1lmzs0fle99t5oa92322p45od1vaiwsec9sb53x6cinn8',
     plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
     toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+    height: 250,
   });
 document.getElementById('image').addEventListener('change', function (e) {
     const preview = document.getElementById('image-preview');

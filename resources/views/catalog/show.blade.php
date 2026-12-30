@@ -22,19 +22,14 @@
             @if ($item->description)
                 <div class="mt-6">
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Deskripsi</h2>
-                    <p class="text-gray-700 leading-relaxed">{{ $item->description }}</p>
+                    <div class="text-gray-700 leading-relaxed">{!! $item->description !!}</div>
                 </div>
             @endif
 
             @if ($item->specification)
                 <div class="mt-6">
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Spesifikasi</h2>
-                    <dl class="grid grid-cols-2 gap-2 text-sm">
-                        @foreach ($item->specification as $key => $value)
-                            <dt class="font-medium text-gray-700 capitalize">{{ str_replace('_', ' ', $key) }}</dt>
-                            <dd class="text-gray-600">{{ is_array($value) ? json_encode($value) : $value }}</dd>
-                        @endforeach
-                    </dl>
+                    <div class="spec-table text-sm">{!! $item->specification !!}</div>
                 </div>
             @endif
         </div>

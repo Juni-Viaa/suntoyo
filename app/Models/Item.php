@@ -26,9 +26,18 @@ class Item extends Model
     protected function casts(): array
     {
         return [
-            'specification' => 'array',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function getSpecificationHtmlAttribute(): ?string
+    {
+        return $this->attributes['specification'] ?? null;
+    }
+
+    public function setSpecificationAttribute($value): void
+    {
+        $this->attributes['specification'] = is_array($value) ? json_encode($value) : $value;
     }
 
     public function category(): BelongsTo
