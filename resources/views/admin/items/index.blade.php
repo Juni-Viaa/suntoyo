@@ -18,6 +18,10 @@
             <button type="button" class="search-clear" aria-label="Hapus pencarian" onclick="document.getElementById('searchInput').value='';this.style.display='none'">×</button>
         </label>
 
+        <a href="{{ route('admin.items.create') }}" class="add-btn" aria-label="Tambah Produk" title="Tambah Produk">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+
         <x-custom-select 
             name="category" 
             :options="$categories->pluck('name', 'id')->prepend('Semua Kategori', '')"

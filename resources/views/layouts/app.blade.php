@@ -92,6 +92,8 @@
         .pagination-wrap .pagination{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
         .pagination-wrap .page-link{padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.8);border:1px solid #f3dce0;font-size:13px;color:var(--ink);text-decoration:none}
         .pagination-wrap .active .page-link{background:var(--red);border-color:var(--red);color:#fff}
+        .add-btn{display:none;height:38px;width:38px;border:0;border-radius:50%;background:linear-gradient(120deg,#f13a50,var(--red-dark));color:#fff;place-items:center;cursor:pointer;text-decoration:none;flex:none}
+        .add-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round}
         .mobile-header{display:none;align-items:center;justify-content:space-between;gap:11px;padding:10px 0;grid-column:1/-1}
         .mobile-header-left{display:flex;align-items:center;gap:11px}
         .hamburger{border:1px solid var(--line);background:rgba(255,255,255,.62);backdrop-filter:blur(18px);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none;transition:.2s}
@@ -118,13 +120,12 @@
             main{padding:0}
             .page-heading{margin-bottom:15px;padding-block:12px}
             .page-heading h1{font-size:18px}.page-heading p{font-size:9px}
-            .toolbar{grid-template-columns:1fr 1fr;height:29px}.search{grid-column:1/-1;font-size:9px}
-            .mobile-header-right{display:flex;align-items:center;gap:3px}
-            .mobile-header-right i.fa-solid{font-size:12px;cursor:pointer}
-            .search-input{width:100%;padding-right:25px;font-size:12px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.92);border-radius:31px;box-shadow:0 9px 22px rgba(111,55,77,.07);color:var(--ink);cursor:pointer}
+            .toolbar{grid-template-columns:minmax(0,1fr) auto;height:29px}.search{grid-column:auto;font-size:9px}
+            .add-btn{display:grid}
+            .page-heading .primary{display:none}
             .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
-        @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:17px}.page-heading p{font-size:9px}.primary{margin-top:9px;padding:7px 13px;font-size:10px}.toolbar{grid-template-columns:1fr 1fr;gap:5px;height:27px}.select{min-width:0;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.product-card{padding:5px;border-radius:12px}.product-image{height:70px}.product-image-placeholder{font-size:24px}.product-info h3{font-size:9px}.product-info p{font-size:8px}.actions{gap:3px;padding:0}.toggle{width:100%;max-width:32px;height:19px}.toggle span{width:13px;height:13px}.toggle.on span{transform:translateX(calc(100% - 2px))}.action-btn{height:100%;width:100%;max-height:27px;max-width:27px}.action-btn svg{width:50%;height:50%}.product-list .product-card{grid-template-columns:59px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:26px}.nav a{font-size:9px}}
+        @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:17px}.page-heading p{font-size:9px}.primary{margin-top:9px;padding:7px 13px;font-size:10px}.toolbar{grid-template-columns:minmax(0,1fr) auto;gap:5px;height:27px}.select{min-width:0;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.product-card{padding:5px;border-radius:12px}.product-image{height:70px}.product-image-placeholder{font-size:24px}.product-info h3{font-size:9px}.product-info p{font-size:8px}.actions{gap:3px;padding:0}.add-btn{height:27px;width:27px}.toggle{width:100%;max-width:32px;height:19px}.toggle span{width:13px;height:13px}.toggle.on span{transform:translateX(calc(100% - 2px))}.action-btn{height:100%;width:100%;max-height:27px;max-width:27px}.action-btn svg{width:50%;height:50%}.product-list .product-card{grid-template-columns:59px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:26px}.nav a{font-size:9px}}
         @media(max-width:400px){.product-grid{grid-template-columns:1fr!important}}
     </style>
 </head>
@@ -140,12 +141,6 @@
             <a href="{{ route('dashboard') }}" class="mobile-logo">
                 <img src="{{ asset('images/logo.png') }}" alt="Suntoyo Indonesia">
             </a>
-        </div>
-        <div class="mobile-header-right">
-            <a href="{{ route('admin.items.create') }}" class="add-btn-mobile" aria-label="Tambah Produk">
-                <i class="fa-solid fa-plus"></i>
-            </a>
-            <input type="search" id="searchInputMobile" placeholder="Cari produk..." class="search-input-mobile">
         </div>
     </header>
 
