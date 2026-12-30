@@ -130,9 +130,7 @@
                 <div class="py-3">{{ $header }}</div>
             @endisset
 
-            @if (session('success'))
-                <div class="success-toast" role="status">{{ session('success') }}</div>
-            @endif
+
 
             {{ $slot }}
         </div>
