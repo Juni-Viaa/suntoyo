@@ -15,7 +15,6 @@
             'Olahraga' => 'fa-basketball',
             'Otomotif' => 'fa-car',
         ];
-        $hasFilter = request()->filled('search') || request()->filled('category');
     @endphp
 
     <!-- HERO -->
@@ -46,62 +45,25 @@
         </div>
     </section>
 
-    <!-- BENEFITS -->
-    <section class="benefits glass">
-        <div class="benefit">
-            <i class="fa-solid fa-boxes-stacked"></i>
-            <div>
-                <strong>Katalog Lengkap</strong>
-                <small>Item aktif selalu diperbarui</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <div>
-                <strong>Pencarian Cepat</strong>
-                <small>Cari dan filter berdasarkan kategori</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-circle-info"></i>
-            <div>
-                <strong>Detail Jelas</strong>
-                <small>Merek, tipe, dan spesifikasi</small>
-            </div>
-        </div>
-
-        <div class="benefit">
-            <i class="fa-solid fa-shield-halved"></i>
-            <div>
-                <strong>Akses Terbuka</strong>
-                <small>Lihat katalog tanpa login</small>
-            </div>
-        </div>
-    </section>
-
     <!-- CATEGORY -->
     <section class="section" id="kategori">
         <div class="section-heading">
             <h2>Kategori Populer</h2>
-            @if ($hasFilter)
-                <a href="{{ route('catalog.index') }}" class="see-all">Clear Filter →</a>
-            @else
-                <a href="#produk" class="see-all">Lihat Produk →</a>
-            @endif
+            <a href="{{ route('catalog.index') }}" class="see-all" id="clearFilter">Lihat Produk →</a>
         </div>
 
-        <div class="categories">
-            <a href="{{ route('catalog.index', array_filter(['search' => request('search')])) }}"
-               class="category {{ ! request()->filled('category') ? 'active' : '' }}">
+        <div class="categories" id="categoryList">
+            <a href="{{ route('catalog.index') }}"
+               class="category {{ ! request()->filled('category') ? 'active' : '' }}"
+               data-category="">
                 <i class="fa-solid fa-layer-group"></i>
                 <span>Semua</span>
             </a>
 
             @foreach ($categories as $category)
-                <a href="{{ route('catalog.index', array_filter(['search' => request('search'), 'category' => $category->id])) }}"
-                   class="category {{ (string) request('category') === (string) $category->id ? 'active' : '' }}">
+                <a href="{{ route('catalog.index', ['category' => $category->id]) }}"
+                   class="category {{ (string) request('category') === (string) $category->id ? 'active' : '' }}"
+                   data-category="{{ $category->id }}">
                     <i class="fa-solid {{ $icons[$category->name] ?? 'fa-tag' }}"></i>
                     <span>{{ $category->name }}</span>
                 </a>
@@ -109,94 +71,80 @@
         </div>
     </section>
 
-    <!-- PROMO -->
-    <section class="section" id="promo">
-        <div class="flash-header">
-            <h2><i class="fa-solid fa-bolt"></i> Katalog Pilihan Hari Ini</h2>
-
-            <div class="timer">
-                Pembaruan katalog dalam
-                <span id="hours">06</span> :
-                <span id="minutes">14</span> :
-                <span id="seconds">27</span>
-            </div>
-        </div>
-
-        <div class="flash-banner">
-            <div>
-                <h3>Suntoyo Indonesia</h3>
-                <p>Temukan item POS terbaik dari berbagai kategori dalam satu katalog.</p>
-            </div>
-
-            <i class="fa-solid fa-tags"></i>
-
-            <a href="#produk">Lihat Produk →</a>
-        </div>
-    </section>
-
     <!-- PRODUCT -->
     <section class="section" id="produk">
         <div class="section-heading">
-            <h2>Produk Pilihan</h2>
-            <span class="see-all">{{ $items->total() }} item ditemukan</span>
+            <h2>Produk</h2>
+            <span class="see-all" id="productCount">{{ $items->total() }} item ditemukan</span>
         </div>
 
         <div class="product-grid" id="productGrid">
-            @forelse ($items as $item)
-                <a href="{{ route('catalog.show', $item) }}" class="product-card">
-                    <div class="product-image">
-                        @if ($item->image_url)
-                            <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy">
-                        @else
-                            <div class="product-image-placeholder">
-                                {{ strtoupper(substr($item->name, 0, 1)) }}
-                            </div>
-                        @endif
-                    </div>
-
-                    <div class="product-info">
-                        <h3>{{ $item->name }}</h3>
-                        <div class="rating"><i class="fa-solid fa-tag"></i> {{ $item->category->name }}</div>
-                        <div class="price">{{ $item->brand }}</div>
-                    </div>
-
-                    <div class="product-bottom">
-                        <span class="sold">{{ $item->type }}</span>
-                        <span class="detail-btn">Detail <i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
-                </a>
-            @empty
-                <div class="empty-state glass">
-                    <i class="fa-solid fa-box-open fa-2x mb-3" style="color: var(--primary);"></i>
-                    <p>Tidak ada produk yang tersedia.</p>
-                    @if ($hasFilter)
-                        <a href="{{ route('catalog.index') }}" class="see-all">Reset Filter →</a>
-                    @endif
-                </div>
-            @endforelse
+            @include('catalog.partials.products')
         </div>
 
-        @if ($items->hasPages())
-            <div class="pagination-wrap">{{ $items->links() }}</div>
-        @endif
+        <div class="pagination-wrap" id="paginationWrap">
+            @if ($items->hasPages())
+                {{ $items->links() }}
+            @endif
+        </div>
     </section>
 @endsection
 
 @push('scripts')
 <script>
-    let remaining = 6 * 3600 + 14 * 60 + 27;
+(function() {
+    const categoryList = document.getElementById('categoryList');
+    const productGrid = document.getElementById('productGrid');
+    const paginationWrap = document.getElementById('paginationWrap');
+    const productCount = document.getElementById('productCount');
 
-    function updateCountdown() {
-        if (remaining <= 0) remaining = 6 * 3600;
+    let currentCategory = '{{ request('category', '') }}';
+    let currentPage = 1;
 
-        document.getElementById('hours').textContent = String(Math.floor(remaining / 3600)).padStart(2, '0');
-        document.getElementById('minutes').textContent = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
-        document.getElementById('seconds').textContent = String(remaining % 60).padStart(2, '0');
+    categoryList.addEventListener('click', function(e) {
+        const link = e.target.closest('[data-category]');
+        if (!link) return;
 
-        remaining--;
+        e.preventDefault();
+        currentCategory = link.dataset.category;
+        currentPage = 1;
+
+        updateCategories(link);
+        fetchProducts();
+    });
+
+    function updateCategories(activeLink) {
+        categoryList.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+        activeLink.classList.add('active');
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    function fetchProducts() {
+        const params = new URLSearchParams();
+        if (currentCategory) params.set('category', currentCategory);
+        params.set('page', currentPage);
+
+        fetch('{{ route('catalog.filter') }}?' + params.toString())
+            .then(r => r.json())
+            .then(data => {
+                productGrid.innerHTML = data.html;
+                paginationWrap.innerHTML = data.pagination;
+                productCount.textContent = data.total + ' item ditemukan';
+                updatePaginationLinks();
+            });
+    }
+
+    function updatePaginationLinks() {
+        paginationWrap.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const url = new URL(this.href);
+                currentPage = url.searchParams.get('page') || 1;
+                fetchProducts();
+            });
+        });
+    }
+
+    updatePaginationLinks();
+})();
 </script>
 @endpush

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/catalog');
 
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('/catalog/filter', [CatalogController::class, 'filter'])->name('catalog.filter');
 Route::get('/catalog/{item}', [CatalogController::class, 'show'])->name('catalog.show');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {

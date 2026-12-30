@@ -26,7 +26,7 @@ class CatalogController extends Controller
             $query->where('category_id', $validated['category']);
         }
 
-        $items = $query->paginate(12)->withQueryString();
+        $items = $query->paginate(10)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
         return view('catalog.index', compact('items', 'categories'));
@@ -37,5 +37,32 @@ class CatalogController extends Controller
         abort_unless($item->is_active, 404);
 
         return view('catalog.show', compact('item'));
+    }
+
+    public function filter(Request $request): array
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $query = Item::with('category')->where('is_active', true)->latest();
+
+        if (!empty($validated['search'])) {
+            $query->where('name', 'like', '%'.$validated['search'].'%');
+        }
+
+        if (!empty($validated['category'])) {
+            $query->where('category_id', $validated['category']);
+        }
+
+        $items = $query->paginate(10)->withQueryString();
+
+        return [
+            'html' => view('catalog.partials.products', compact('items'))->render(),
+            'pagination' => $items->hasPages() ? $items->links()->toHtml() : '',
+            'total' => $items->total(),
+        ];
     }
 }

@@ -358,7 +358,7 @@
         /* PRODUCT */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(6,1fr);
+            grid-template-columns: repeat(5,1fr);
             gap: 14px;
         }
 
@@ -560,9 +560,8 @@
 
         <nav class="nav-links">
             <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.index') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('catalog.index') }}#kategori">Kategori <i class="fa-solid fa-chevron-down"></i></a>
-            <a href="{{ route('catalog.index') }}#promo">Promo</a>
-            <a href="#footer">Bantuan</a>
+            <a href="{{ route('catalog.index') }}#kategori">Kategori</a>
+            <a href="{{ route('catalog.index') }}#produk">Produk</a>
         </nav>
 
         <form method="GET" action="{{ route('catalog.index') }}" class="search-box" role="search">
@@ -573,14 +572,6 @@
             <input type="search" id="searchInput" name="search" value="{{ request('search') }}"
                 placeholder="Cari produk berdasarkan nama...">
         </form>
-
-        <div class="nav-actions">
-            <a href="{{ Auth::check() && Auth::user()->is_admin ? route('dashboard') : route('login') }}"
-               class="btn btn-primary">
-                <i class="fa-solid fa-right-to-bracket"></i>
-                {{ Auth::check() && Auth::user()->is_admin ? 'Dashboard Admin' : 'Login Admin' }}
-            </a>
-        </div>
     </div>
 </header>
 
@@ -603,22 +594,10 @@
         </div>
 
         <div>
-            <h3>Marketplace</h3>
-            <a href="{{ route('catalog.index') }}">Katalog Produk</a>
-            <a href="{{ route('catalog.index') }}#kategori">Kategori Produk</a>
-            <a href="{{ route('catalog.index') }}#promo">Promo</a>
-        </div>
-
-        <div>
-            <h3>Bantuan</h3>
-            <a href="{{ route('catalog.index') }}">Cara Melihat Katalog</a>
-            <a href="{{ route('login') }}">Login Admin</a>
-        </div>
-
-        <div>
-            <h3>Suntoyo</h3>
-            <a href="{{ route('catalog.index') }}">Beranda</a>
-            <a href="{{ route('catalog.index') }}#produk">Produk Pilihan</a>
+            <h3>Kontak</h3>
+            <p><i class="fa-solid fa-location-dot"></i> Jl. Teuku Umar, Komplek Asean No.6, Pelita, Batam, Kepulauan Riau</p>
+            <p><i class="fa-solid fa-phone"></i> 0811 771 786</p>
+            <p><i class="fa-solid fa-envelope"></i> suntoyoid@yahoo.com</p>
         </div>
     </div>
 </footer>
