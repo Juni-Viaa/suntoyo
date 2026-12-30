@@ -143,6 +143,7 @@
                 if (data.success) {
                     btn.classList.toggle('on', data.is_active);
                     btn.setAttribute('aria-checked', data.is_active ? 'true' : 'false');
+                    notyf.success(data.is_active ? 'Produk diaktifkan' : 'Produk dinonaktifkan');
                 }
             })
             .catch(err => console.error('Toggle error:', err));
