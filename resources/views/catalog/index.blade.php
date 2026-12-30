@@ -73,9 +73,11 @@
 
     <!-- PRODUCT -->
     <section class="section" id="produk">
-        <div class="section-heading">
+        <div class="section-heading" style="display: flex; align-items: center; justify-content: space-between;">
             <h2>Produk</h2>
-            <span class="see-all" id="productCount">{{ $items->total() }} item ditemukan</span>
+            <a href="{{ route('admin.items.create') }}" class="add-btn-mobile" aria-label="Tambah Produk">
+                <i class="fa-solid fa-plus"></i>
+            </a>
         </div>
 
         <div class="product-grid" id="productGrid">

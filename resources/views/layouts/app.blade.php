@@ -119,6 +119,9 @@
             .page-heading{margin-bottom:15px;padding-block:12px}
             .page-heading h1{font-size:18px}.page-heading p{font-size:9px}
             .toolbar{grid-template-columns:1fr 1fr;height:29px}.search{grid-column:1/-1;font-size:9px}
+            .mobile-header-right{display:flex;align-items:center;gap:3px}
+            .mobile-header-right i.fa-solid{font-size:12px;cursor:pointer}
+            .search-input{width:100%;padding-right:25px;font-size:12px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.92);border-radius:31px;box-shadow:0 9px 22px rgba(111,55,77,.07);color:var(--ink);cursor:pointer}
             .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:17px}.page-heading p{font-size:9px}.primary{margin-top:9px;padding:7px 13px;font-size:10px}.toolbar{grid-template-columns:1fr 1fr;gap:5px;height:27px}.select{min-width:0;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.product-card{padding:5px;border-radius:12px}.product-image{height:70px}.product-image-placeholder{font-size:24px}.product-info h3{font-size:9px}.product-info p{font-size:8px}.actions{gap:3px;padding:0}.toggle{width:100%;max-width:32px;height:19px}.toggle span{width:13px;height:13px}.toggle.on span{transform:translateX(calc(100% - 2px))}.action-btn{height:100%;width:100%;max-height:27px;max-width:27px}.action-btn svg{width:50%;height:50%}.product-list .product-card{grid-template-columns:59px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:26px}.nav a{font-size:9px}}
@@ -137,6 +140,12 @@
             <a href="{{ route('dashboard') }}" class="mobile-logo">
                 <img src="{{ asset('images/logo.png') }}" alt="Suntoyo Indonesia">
             </a>
+        </div>
+        <div class="mobile-header-right">
+            <a href="{{ route('admin.items.create') }}" class="add-btn-mobile" aria-label="Tambah Produk">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+            <input type="search" id="searchInputMobile" placeholder="Cari produk..." class="search-input-mobile">
         </div>
     </header>
 
