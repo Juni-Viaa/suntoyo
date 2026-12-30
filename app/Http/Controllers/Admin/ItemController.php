@@ -28,7 +28,7 @@ class ItemController extends Controller
             ? request()->integer('per_page')
             : 10;
 
-        $items = $query->paginate($perPage)->withQueryString();
+        $items = $query->paginate(10)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
         return view('admin.items.index', compact('items', 'categories'));
