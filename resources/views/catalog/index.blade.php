@@ -48,7 +48,7 @@
     <!-- CATEGORY -->
     <section class="section" id="kategori">
         <div class="section-heading">
-            <h2>Kategori Populer</h2>
+            <h2>Kategori</h2>
             <a href="{{ route('catalog.index') }}" class="see-all" id="clearFilter">Lihat Produk →</a>
         </div>
 
@@ -97,9 +97,21 @@
     const productGrid = document.getElementById('productGrid');
     const paginationWrap = document.getElementById('paginationWrap');
     const productCount = document.getElementById('productCount');
+    const clearFilter = document.getElementById('clearFilter');
 
     let currentCategory = '{{ request('category', '') }}';
     let currentPage = 1;
+
+    // Initialize current category state in UI
+    const init = () => {
+        if (currentCategory) {
+            const activeLink = categoryList.querySelector(`[data-category="${currentCategory}"]`);
+            if (activeLink) {
+                categoryList.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                activeLink.classList.add('active');
+            }
+        }
+    };
 
     categoryList.addEventListener('click', function(e) {
         const link = e.target.closest('[data-category]');
@@ -112,6 +124,21 @@
         updateCategories(link);
         fetchProducts();
     });
+
+    if (clearFilter) {
+        clearFilter.addEventListener('click', function(e) {
+            e.preventDefault();
+            currentCategory = '';
+            currentPage = 1;
+            
+            // Reset UI
+            categoryList.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+            const allBtn = categoryList.querySelector('[data-category=""]');
+            if (allBtn) allBtn.classList.add('active');
+
+            fetchProducts();
+        });
+    }
 
     function updateCategories(activeLink) {
         categoryList.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
@@ -144,6 +171,7 @@
         });
     }
 
+    init();
     updatePaginationLinks();
 })();
 </script>

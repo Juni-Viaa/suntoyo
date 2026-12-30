@@ -11,9 +11,9 @@
         </div>
 
         <div class="product-info">
-            <h3>{{ $item->name }}</h3>
+            <h3 title="{{ $item->name }}">{{ $item->name }}</h3>
             <div class="rating"><i class="fa-solid fa-tag"></i> {{ $item->category->name }}</div>
-            <div class="price">{{ $item->brand }}</div>
+            <div class="brand-info">{{ $item->brand }} · {{ $item->type }}</div>
         </div>
 
         <div class="product-bottom">

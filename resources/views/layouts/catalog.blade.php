@@ -526,26 +526,74 @@
 
             .hero {
                 grid-template-columns: 1fr;
-                padding: 25px;
+                padding: 20px;
                 text-align: center;
+                min-height: auto;
             }
             .hero-content { display: flex; flex-direction: column; align-items: center; }
-            .hero-image img { height: 180px; }
+            .hero h1 { font-size: 22px; }
+            .hero p { font-size: 11px; }
+            .hero-image img { height: 150px; max-width: 280px; }
 
-            .benefits { grid-template-columns: repeat(2,1fr); gap: 20px; }
+            .benefits { grid-template-columns: repeat(2,1fr); gap: 15px; padding: 12px; }
             .benefit { justify-content: flex-start; border: none; }
+            .benefit i { font-size: 20px; }
+            .benefit strong { font-size: 10px; }
+            .benefit small { font-size: 9px; }
 
-            .categories { grid-template-columns: repeat(5,1fr); gap: 7px; }
-            .category { padding: 13px 3px; }
-            .category span { font-size: 9px; }
+            .categories { grid-template-columns: repeat(5,1fr); gap: 6px; }
+            .category { padding: 10px 3px; }
+            .category i { font-size: 18px; margin-bottom: 6px; }
+            .category span { font-size: 8px; }
 
-            .flash-banner { flex-wrap: wrap; padding: 20px; }
+            .flash-banner { flex-wrap: wrap; padding: 15px; min-height: auto; }
+            .flash-banner h3 { font-size: 16px; }
+            .flash-banner p { font-size: 11px; }
             .flash-banner > i { display: none; }
 
-            .product-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
-            .product-image { height: 125px; }
-            .section-heading h2 { font-size: 16px; }
-            .footer-grid { grid-template-columns: repeat(2,1fr); }
+            .product-grid { grid-template-columns: repeat(2,1fr); gap: 8px; }
+            .product-card { padding: 8px; border-radius: 12px; }
+            .product-image { height: 100px; }
+            .product-image-placeholder { font-size: 28px; }
+            .product-info { padding: 6px 2px 2px; }
+            .product-info h3 { font-size: 9px; min-height: auto; }
+            .rating { font-size: 8px; margin-top: 3px; }
+            .price { font-size: 10px; margin-top: 5px; }
+            .product-bottom { margin-top: 6px; }
+            .sold { font-size: 8px; }
+            .detail-btn { padding: 6px 8px; font-size: 8px; }
+
+            .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .section-heading h2 { font-size: 14px; }
+            .see-all { font-size: 10px; }
+
+            .footer-grid { grid-template-columns: repeat(2,1fr); gap: 20px; padding: 0 10px; }
+            .footer h3 { font-size: 11px; margin-bottom: 10px; }
+            .footer p, .footer a { font-size: 9px; }
+            .footer .logo img { height: 36px; }
+
+            .pagination-wrap { margin-top: 20px; }
+            .pagination-wrap .page-link { padding: 6px 10px; font-size: 10px; }
+
+            /* Detail page responsive */
+            .glass-card { padding: 15px !important; gap: 15px !important; }
+            .glass-card h1 { font-size: 20px !important; }
+            .glass-card .text-3xl { font-size: 20px; }
+            .glass-card img, .glass-card > div:first-child:not(.row) { height: 200px !important; }
+            .glass-card .text-sm { font-size: 10px; }
+            .glass-card .text-gray-600 { font-size: 11px; }
+            .glass-card ul { padding-left: 16px; }
+            .glass-card li { font-size: 11px; margin-bottom: 4px; }
+        }
+
+        @media(max-width:400px) {
+            .container { width: 96%; }
+            .product-grid { grid-template-columns: 1fr !important; }
+            .categories { grid-template-columns: repeat(3,1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 18px; }
+            .flash-header { flex-direction: column; align-items: flex-start; }
+            .timer { font-size: 10px; }
         }
     </style>
 </head>

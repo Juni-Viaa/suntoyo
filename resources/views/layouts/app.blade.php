@@ -92,15 +92,55 @@
         .pagination-wrap .pagination{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
         .pagination-wrap .page-link{padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.8);border:1px solid #f3dce0;font-size:13px;color:var(--ink);text-decoration:none}
         .pagination-wrap .active .page-link{background:var(--red);border-color:var(--red);color:#fff}
+        .mobile-header{display:none;align-items:center;justify-content:space-between;gap:11px;padding:10px 0;grid-column:1/-1}
+        .mobile-header-left{display:flex;align-items:center;gap:11px}
+        .hamburger{border:1px solid var(--line);background:rgba(255,255,255,.62);backdrop-filter:blur(18px);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none;transition:.2s}
+        .hamburger:hover{background:#fff}
+        .hamburger svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.3;stroke-linecap:round}
+        .mobile-logo{display:flex;align-items:center}
+        .mobile-logo img{height:32px;width:auto;object-fit:contain}
+        .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;transition:opacity .25s}
         @media(max-width:1250px){.layout{grid-template-columns:200px minmax(0,1fr);gap:16px}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.toolbar{grid-template-columns:minmax(144px,1fr) 120px 128px 80px}}
-        @media(max-width:900px){body{background-attachment:scroll}.layout{grid-template-columns:1fr;padding:8px}.sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px 10px;border-radius:20px}.brand{padding:0 7px 13px}.brand img{height:30px}.menu-label{font-size:9px;padding:0 9px 10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.nav a{padding:9px 10px;font-size:12px}.logout-form{margin-top:10px}.logout{padding:10px 15px;font-size:12px}main{padding:0}.page-heading{margin-bottom:15px}.page-heading h1{font-size:18px}.page-heading p{font-size:9px}.toolbar{grid-template-columns:1fr 1fr;height:29px}.search{grid-column:1/-1;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:900px){
+            body{background-attachment:scroll}
+            .layout{grid-template-columns:1fr;padding:8px;gap:0}
+            .mobile-header{display:flex}
+            .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;max-width:82vw;height:100%;min-height:0;padding:21px 15px;border-radius:0 27px 27px 0;z-index:50;transform:translateX(-105%);transition:transform .3s ease;overflow-y:auto}
+            .sidebar.open{transform:translateX(0)}
+            .sidebar-backdrop.show{display:block;opacity:1}
+            .brand{justify-content:flex-start;padding:0 6px 20px}
+            .brand img{height:30px}
+            .menu-label{font-size:11px;padding:0 9px 10px}
+            .nav{grid-template-columns:1fr;gap:6px}
+            .nav a{padding:12px 13px;font-size:13px}
+            .logout-form{margin-top:20px}
+            .logout{padding:12px 18px;font-size:13px}
+            main{padding:0}
+            .page-heading{margin-bottom:15px;padding-block:12px}
+            .page-heading h1{font-size:18px}.page-heading p{font-size:9px}
+            .toolbar{grid-template-columns:1fr 1fr;height:29px}.search{grid-column:1/-1;font-size:9px}
+            .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
         @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:17px}.page-heading p{font-size:9px}.primary{margin-top:9px;padding:7px 13px;font-size:10px}.toolbar{grid-template-columns:1fr 1fr;gap:5px;height:27px}.select{min-width:0;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.product-card{padding:5px;border-radius:12px}.product-image{height:70px}.product-image-placeholder{font-size:24px}.product-info h3{font-size:9px}.product-info p{font-size:8px}.actions{gap:3px;padding:0}.toggle{width:100%;max-width:32px;height:19px}.toggle span{width:13px;height:13px}.toggle.on span{transform:translateX(calc(100% - 2px))}.action-btn{height:100%;width:100%;max-height:27px;max-width:27px}.action-btn svg{width:50%;height:50%}.product-list .product-card{grid-template-columns:59px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:26px}.nav a{font-size:9px}}
         @media(max-width:400px){.product-grid{grid-template-columns:1fr!important}}
     </style>
 </head>
 <body>
 <div class="layout">
-    <aside class="sidebar">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <header class="mobile-header">
+        <div class="mobile-header-left">
+            <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <a href="{{ route('dashboard') }}" class="mobile-logo">
+                <img src="{{ asset('images/logo.png') }}" alt="Suntoyo Indonesia">
+            </a>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
         <a href="{{ route('dashboard') }}" class="brand">
             <img src="{{ asset('images/logo.png') }}" alt="Suntoyo Indonesia">
         </a>
@@ -138,6 +178,24 @@
 </div>
 @stack('scripts')
 <script>
+(function() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const hamburger = document.getElementById('hamburgerBtn');
+
+    function toggle(open) {
+        const isOpen = open ?? !sidebar.classList.contains('open');
+        sidebar.classList.toggle('open', isOpen);
+        backdrop.classList.toggle('show', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    hamburger.addEventListener('click', () => toggle());
+    backdrop.addEventListener('click', () => toggle(false));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+})();
+
 const notyf = new Notyf({
     duration: 3000,
     position: { x: 'right', y: 'bottom' },
