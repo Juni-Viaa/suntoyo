@@ -30,6 +30,11 @@ class ItemController extends Controller
             : 10;
 
         $items = $query->paginate(10)->withQueryString();
+
+        if (request()->ajax()) {
+            return view('admin.items.partials.products', compact('items'));
+        }
+
         $categories = Category::orderBy('name')->get();
 
         return view('admin.items.index', compact('items', 'categories'));
