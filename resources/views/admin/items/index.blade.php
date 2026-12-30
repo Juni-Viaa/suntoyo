@@ -119,6 +119,33 @@
             loadProducts('{{ route("admin.items.filter") }}');
         });
 
+        // Toggle status via AJAX
+        document.addEventListener('submit', function(e) {
+            const form = e.target;
+            if (!form.classList.contains('toggle-form')) return;
+            e.preventDefault();
+            
+            const itemId = form.dataset.itemId;
+            const btn = form.querySelector('.toggle');
+            
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: new FormData(form)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    btn.classList.toggle('on', data.is_active);
+                    btn.setAttribute('aria-checked', data.is_active ? 'true' : 'false');
+                }
+            })
+            .catch(() => { /* handle error */ });
+        });
+
         attachPagination();
     </script>
     @endpush

@@ -7,6 +7,7 @@ use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
 use App\Models\Category;
 use App\Models\Item;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -118,9 +119,17 @@ class ItemController extends Controller
         return redirect()->route('dashboard')->with('success', 'Item berhasil dihapus.');
     }
 
-    public function toggleStatus(Item $item): RedirectResponse
+    public function toggleStatus(Item $item): JsonResponse|RedirectResponse
     {
         $item->update(['is_active' => ! $item->is_active]);
+
+        if (request()->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'is_active' => $item->is_active,
+                'item_id' => $item->id
+            ]);
+        }
 
         return redirect()->route('dashboard')->with('success', 'Status item berhasil diubah.');
     }

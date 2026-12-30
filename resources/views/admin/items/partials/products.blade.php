@@ -1,5 +1,5 @@
 @forelse ($items as $item)
-    <article class="product-card">
+    <article class="product-card" id="item-{{ $item->id }}">
         <div class="product-image">
             @if ($item->image_url)
                 <img src="{{ $item->image_url }}" alt="{{ $item->name }}">
@@ -16,7 +16,7 @@
         </div>
 
         <div class="actions">
-            <form method="POST" action="{{ route('admin.items.toggle', $item) }}">
+            <form method="POST" action="{{ route('admin.items.toggle', $item) }}" class="toggle-form" data-item-id="{{ $item->id }}">
                 @csrf
                 @method('PATCH')
                 <button type="submit" class="toggle {{ $item->is_active ? 'on' : '' }}" role="switch"
