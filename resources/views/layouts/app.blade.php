@@ -120,7 +120,7 @@
             main{padding:0}
             .page-heading{margin-bottom:15px;padding-block:12px}
             .page-heading h1{font-size:18px}.page-heading p{font-size:9px}
-            .toolbar{grid-template-columns:minmax(0,1fr) auto;height:29px}.search{grid-column:auto;font-size:9px}
+            .toolbar{grid-template-columns:1fr auto;height:auto;gap:8px}.search{grid-column:1/-1;font-size:9px;width:100%;}
             .add-btn{display:grid}
             .page-heading .primary{display:none}
             .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
