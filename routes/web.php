@@ -16,6 +16,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::redirect('/', '/admin/dashboard');
 
     Route::get('/dashboard', [ItemController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/filter', [ItemController::class, 'filter'])->name('admin.items.filter');
 
     Route::get('/items/create', [ItemController::class, 'create'])->name('admin.items.create');
     Route::post('/items', [ItemController::class, 'store'])->name('admin.items.store');

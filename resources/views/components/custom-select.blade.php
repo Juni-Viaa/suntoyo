@@ -151,7 +151,8 @@ document.addEventListener('DOMContentLoaded', function() {
             trigger.classList.remove('open');
             menu.classList.remove('open');
             
-            hidden.form?.submit();
+            // Trigger change event for AJAX handling
+            hidden.dispatchEvent(new Event('change', { bubbles: true }));
         });
     });
 

@@ -34,6 +34,31 @@ class ItemController extends Controller
         return view('admin.items.index', compact('items', 'categories'));
     }
 
+    public function filter(): View
+    {
+        $query = Item::with('category')->latest();
+
+        if (request()->filled('search')) {
+            $query->where('name', 'like', '%'.request('search').'%');
+        }
+
+        if (request()->filled('category')) {
+            $query->where('category_id', request('category'));
+        }
+
+        if (request()->filled('sort')) {
+            match (request('sort')) {
+                'az' => $query->orderBy('name'),
+                'za' => $query->orderByDesc('name'),
+                default => $query->latest(),
+            };
+        }
+
+        $items = $query->paginate(10)->withQueryString();
+
+        return view('admin.items.partials.products', compact('items'));
+    }
+
     public function create(): View
     {
         return view('admin.items.create', [
