@@ -126,7 +126,7 @@
             .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:560px){.page-heading{display:flex;flex-direction:column;align-items:center;text-align:center}.page-heading h1{font-size:17px}.page-heading p{font-size:9px}.primary{margin-top:9px;padding:7px 13px;font-size:10px}.toolbar{grid-template-columns:minmax(0,1fr) auto;gap:5px;height:27px}.select{min-width:0;font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.product-card{padding:5px;border-radius:12px}.product-image{height:70px}.product-image-placeholder{font-size:24px}.product-info h3{font-size:9px}.product-info p{font-size:8px}.actions{gap:3px;padding:0}.add-btn{height:27px;width:27px}.toggle{width:100%;max-width:32px;height:19px}.toggle span{width:13px;height:13px}.toggle.on span{transform:translateX(calc(100% - 2px))}.action-btn{height:100%;width:100%;max-height:27px;max-width:27px}.action-btn svg{width:50%;height:50%}.product-list .product-card{grid-template-columns:59px 1fr}.product-list .actions{grid-column:1/-1}.view-switch{grid-column:1/-1;height:26px}.nav a{font-size:9px}}
-        @media(max-width:400px){.product-grid{grid-template-columns:1fr!important}}
+        @media(max-width:400px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
     </style>
 </head>
 <body>
