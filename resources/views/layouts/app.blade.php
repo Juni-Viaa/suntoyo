@@ -85,7 +85,8 @@
         .empty-cta{display:inline-block;padding:14px 27px;background:linear-gradient(110deg,#f13b50,var(--red-dark));color:white;text-decoration:none;border-radius:16px;font-weight:600;transition:.2s}
         .empty-cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
         .success-toast{margin-bottom:22px;padding:14px 20px;border-radius:16px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#065F46;font-size:16px;font-weight:600;backdrop-filter:blur(12px)}
-        .pagination-wrap{margin-top:29px}
+        .pagination-wrap{margin-top:29px;display:flex;justify-content:flex-end}
+        .pagination-wrap .pagination{display:flex;gap:6px;flex-wrap:wrap}
         .pagination-wrap .page-link{padding:9px 15px;border-radius:10px;background:rgba(255,255,255,.8);border:1px solid #f3dce0;font-size:13px;color:var(--ink);text-decoration:none}
         .pagination-wrap .active .page-link{background:var(--red);border-color:var(--red);color:#fff}
         @media(max-width:1250px){.layout{grid-template-columns:200px minmax(0,1fr);gap:16px}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.toolbar{grid-template-columns:minmax(144px,1fr) 120px 128px 80px}}
