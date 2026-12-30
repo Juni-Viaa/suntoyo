@@ -12,9 +12,20 @@ class ItemSeeder extends Seeder
     {
         $items = json_decode(file_get_contents(database_path('data/items.json')), true);
 
+        // UUID to integer category mapping
+        $uuidToId = [
+            '44444444-4444-4444-8444-444444444444' => 4, // Barcode Scanner
+            '55555555-5555-5555-9555-555555555555' => 5, // Barcode Printer
+            '66666666-6666-6666-6666-666666666666' => 6, // Receipt Printer
+            '77777777-7777-7777-7777-777777777777' => 2, // POS Windows
+            '88888888-8888-8888-8888-888888888888' => 1, // POS Android
+            '99999999-9999-9999-9999-999999999999' => 3, // Kiosk
+            'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' => 7, // Mobile Computer
+        ];
+
         foreach ($items as $item) {
-            $category = Category::where('id', $item['category_id'])->first();
-            if (!$category) {
+            $categoryId = $uuidToId[$item['category_id']] ?? null;
+            if (!$categoryId) {
                 continue;
             }
 
@@ -23,7 +34,7 @@ class ItemSeeder extends Seeder
             Item::updateOrCreate(
                 ['name' => $item['name']],
                 [
-                    'category_id' => $item['category_id'],
+                    'category_id' => $categoryId,
                     'brand' => $item['brand'],
                     'type' => $item['type'],
                     'description' => $item['description'] ?? null,
